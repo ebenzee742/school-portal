@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Login - Glorious Destiny Schools</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #00172e, #00315c);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-family: 'Segoe UI';
+        }
+
+        .login-card {
+            width: 380px;
+            padding: 30px;
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.25);
+            border-radius: 12px;
+            backdrop-filter: blur(12px);
+        }
+
+        .login-card h3 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #D4AF37;
+        }
+
+        .btn-gold {
+            background: #D4AF37;
+            border: none;
+            color: #002147;
+            font-weight: 600;
+        }
+
+        .btn-gold:hover {
+            background: #c19c32;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-card">
+    <h3><i class="fas fa-shield-alt"></i> Admin Login</h3>
+
+    <div class="mb-3">
+        <label class="form-label">Admin ID</label>
+        <input type="text" class="form-control" id="adminId" placeholder="Enter Admin ID">
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">PIN</label>
+        <input type="password" class="form-control" id="adminPin" placeholder="Enter PIN">
+    </div>
+
+    <button class="btn btn-gold w-100" onclick="loginAdmin()">
+        <i class="fas fa-sign-in-alt"></i> Login
+    </button>
+
+    <p id="errorMsg" class="text-danger text-center mt-3" style="display:none;">
+        Invalid Admin ID or PIN
+    </p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="admin-login.js"></script>
+
+</body>
+</html>

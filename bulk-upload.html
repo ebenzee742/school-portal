@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bulk Upload - Glorious Destiny Schools</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        :root {
+            --oxford-blue: #002147;
+            --accent-gold: #D4AF37;
+        }
+        
+        body {
+            background: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .navbar {
+            background-color: var(--oxford-blue) !important;
+            border-bottom: 3px solid var(--accent-gold);
+        }
+        
+        .upload-container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 30px;
+            margin-top: 30px;
+        }
+        
+        .btn-admin {
+            background: var(--accent-gold);
+            color: var(--oxford-blue);
+            border: none;
+            font-weight: 600;
+        }
+        
+        .btn-admin:hover {
+            background: #c19b2e;
+        }
+        
+        .upload-area {
+            border: 2px dashed #dee2e6;
+            border-radius: 10px;
+            padding: 40px;
+            text-align: center;
+            transition: all 0.3s;
+            background: #f8f9fa;
+        }
+        
+        .upload-area:hover {
+            border-color: var(--accent-gold);
+            background: #fff9e6;
+        }
+        
+        .upload-area.dragover {
+            border-color: var(--accent-gold);
+            background: #fff9e6;
+        }
+        
+        .upload-icon {
+            font-size: 3rem;
+            color: var(--accent-gold);
+            margin-bottom: 15px;
+        }
+        
+        .template-card {
+            border: 1px solid #dee2e6;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .progress {
+            height: 8px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="admin-dashboard.html">
+                <img src="images/logo.png" alt="School Logo" class="rounded-circle" style="height: 50px; width: 50px; object-fit: cover;">
+                Admin Panel
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="admin-dashboard.html">
+                    <i class="fas fa-tachometer-alt me-1"></i>Dashboard
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="upload-container">
+            <div class="row">
+                <div class="col-12">
+                    <h2 class="mb-4">
+                        <i class="fas fa-upload me-2"></i>Bulk Data Upload
+                    </h2>
+                    
+                    <!-- Upload Type Selection -->
+                    <div class="row mb-4">
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-user-graduate fa-2x text-primary mb-3"></i>
+                                    <h5>Students Upload</h5>
+                                    <p class="text-muted">Upload multiple students at once</p>
+                                    <button class="btn btn-outline-primary w-100" onclick="showUploadSection('students')">
+                                        Select
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-chalkboard-teacher fa-2x text-success mb-3"></i>
+                                    <h5>Teachers Upload</h5>
+                                    <p class="text-muted">Upload teaching staff data</p>
+                                    <button class="btn btn-outline-success w-100" onclick="showUploadSection('teachers')">
+                                        Select
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-chart-bar fa-2x text-info mb-3"></i>
+                                    <h5>Results Upload</h5>
+                                    <p class="text-muted">Upload student results in bulk</p>
+                                    <button class="btn btn-outline-info w-100" onclick="showUploadSection('results')">
+                                        Select
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Students Upload Section -->
+                    <div id="studentsSection" class="upload-section">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="template-card">
+                                    <h5>
+                                        <i class="fas fa-download me-2"></i>Download Template
+                                    </h5>
+                                    <p class="text-muted">Use this Excel template to format your student data correctly.</p>
+                                    <button class="btn btn-admin" onclick="downloadTemplate('students')">
+                                        <i class="fas fa-file-excel me-2"></i>Download Student Template
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="template-card">
+                                    <h5>
+                                        <i class="fas fa-info-circle me-2"></i>Template Instructions
+                                    </h5>
+                                    <ul class="small text-muted">
+                                        <li>Keep the column headers exactly as provided</li>
+                                        <li>Exam numbers must be unique</li>
+                                        <li>PINs should be 4-digit numbers</li>
+                                        <li>Class IDs must match existing classes</li>
+                                        <li>Save file as CSV format</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="upload-area" id="studentsUploadArea">
+                            <div class="upload-icon">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                            </div>
+                            <h5>Upload Student Data File</h5>
+                            <p class="text-muted">Drag & drop your CSV file here or click to browse</p>
+                            <input type="file" id="studentsFile" accept=".csv,.xlsx,.xls" hidden>
+                            <button class="btn btn-admin mt-3" onclick="document.getElementById('studentsFile').click()">
+                                <i class="fas fa-folder-open me-2"></i>Browse Files
+                            </button>
+                        </div>
+
+                        <!-- Preview Table -->
+                        <div id="studentsPreview" class="mt-4" style="display: none;">
+                            <h5>Data Preview</h5>
+                            <div class="table-responsive">
+                                <table class="table table-bordered" id="studentsPreviewTable">
+                                    <thead>
+                                        <tr>
+                                            <th>Exam No</th>
+                                            <th>Name</th>
+                                            <th>Class ID</th>
+                                            <th>Gender</th>
+                                            <th>PIN</th>
+                                            <th>Parent Phone</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                            <div class="text-end mt-3">
+                                <button class="btn btn-success" onclick="uploadStudents()">
+                                    <i class="fas fa-upload me-2"></i>Upload Students
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Progress Bar -->
+                        <div id="studentsProgress" class="mt-3" style="display: none;">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Uploading...</span>
+                                <span id="studentsProgressText">0%</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar" role="progressbar" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Teachers Upload Section -->
+                    <div id="teachersSection" class="upload-section" style="display: none;">
+                        <!-- Similar structure as students section -->
+                        <div class="text-center py-5">
+                            <i class="fas fa-tools fa-3x text-muted mb-3"></i>
+                            <h5>Teachers Bulk Upload</h5>
+                            <p class="text-muted">This feature will be available in the next update.</p>
+                        </div>
+                    </div>
+
+                    <!-- Results Upload Section -->
+                    <div id="resultsSection" class="upload-section" style="display: none;">
+                        <!-- Similar structure as students section -->
+                        <div class="text-center py-5">
+                            <i class="fas fa-tools fa-3x text-muted mb-3"></i>
+                            <h5>Results Bulk Upload</h5>
+                            <p class="text-muted">This feature will be available in the next update.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js"></script>
+    <script>
+        // Supabase Configuration
+        const SUPABASE_URL = 'https://hrhzhedbjbfzwhjzjfgh.supabase.co';
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhyaHpoZWRiamJmendoanpqZmdoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjMyMzE5NTIsImV4cCI6MjA3ODgwNzk1Mn0.Ev8I34-ptZS1HTuNw_q054OjGl5rkY6Avui98A5fOak';
+        const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        let currentUploadData = [];
+
+        // Check if admin is logged in
+        document.addEventListener('DOMContentLoaded', function() {
+            const adminData = JSON.parse(sessionStorage.getItem('adminData'));
+            
+            if (!adminData) {
+                window.location.href = 'admin-login.html';
+                return;
+            }
+
+            setupEventListeners();
+        });
+
+        function setupEventListeners() {
+            // File input change event
+            document.getElementById('studentsFile').addEventListener('change', handleStudentsFileSelect);
+            
+            // Drag and drop events
+            const uploadArea = document.getElementById('studentsUploadArea');
+            uploadArea.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                uploadArea.classList.add('dragover');
+            });
+            
+            uploadArea.addEventListener('dragleave', () => {
+                uploadArea.classList.remove('dragover');
+            });
+            
+            uploadArea.addEventListener('drop', (e) => {
+                e.preventDefault();
+                uploadArea.classList.remove('dragover');
+                const files = e.dataTransfer.files;
+                if (files.length > 0) {
+                    document.getElementById('studentsFile').files = files;
+                    handleStudentsFileSelect({ target: document.getElementById('studentsFile') });
+                }
+            });
+        }
+
+        function showUploadSection(section) {
+            // Hide all sections
+            document.querySelectorAll('.upload-section').forEach(sec => {
+                sec.style.display = 'none';
+            });
+            
+            // Show selected section
+            document.getElementById(section + 'Section').style.display = 'block';
+        }
+
+        function downloadTemplate(type) {
+            let csvContent = '';
+            
+            if (type === 'students') {
+                csvContent = 'exam_no,name,class_id,gender,pin,parent_phone\n';
+                csvContent += 'PRI1-001,John Doe,1,male,1234,08012345678\n';
+                csvContent += 'PRI1-002,Jane Smith,1,female,5678,08087654321';
+            }
+            
+            const blob = new Blob([csvContent], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${type}_template.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url);
+        }
+
+        function handleStudentsFileSelect(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            // Validate file type
+            const validTypes = ['text/csv', 'application/vnd.ms-excel', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'];
+            if (!validTypes.includes(file.type) && !file.name.match(/\.(csv|xlsx|xls)$/)) {
+                alert('Please select a CSV or Excel file');
+                return;
+            }
+
+            // Parse CSV file
+            Papa.parse(file, {
+                header: true,
+                skipEmptyLines: true,
+                complete: function(results) {
+                    if (results.errors.length > 0) {
+                        alert('Error parsing file: ' + results.errors[0].message);
+                        return;
+                    }
+
+                    currentUploadData = results.data;
+                    displayStudentsPreview(currentUploadData);
+                }
+            });
+        }
+
+        function displayStudentsPreview(data) {
+            const tbody = document.querySelector('#studentsPreviewTable tbody');
+            tbody.innerHTML = '';
+
+            // Show first 5 rows for preview
+            const previewData = data.slice(0, 5);
+            
+            previewData.forEach(row => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${row.exam_no || ''}</td>
+                    <td>${row.name || ''}</td>
+                    <td>${row.class_id || ''}</td>
+                    <td>${row.gender || ''}</td>
+                    <td>${row.pin || ''}</td>
+                    <td>${row.parent_phone || ''}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            if (data.length > 5) {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `<td colspan="6" class="text-center text-muted">... and ${data.length - 5} more records</td>`;
+                tbody.appendChild(tr);
+            }
+
+            document.getElementById('studentsPreview').style.display = 'block';
+        }
+
+        async function uploadStudents() {
+            if (currentUploadData.length === 0) {
+                alert('No data to upload');
+                return;
+            }
+
+            const progressBar = document.querySelector('#studentsProgress .progress-bar');
+            const progressText = document.getElementById('studentsProgressText');
+            
+            document.getElementById('studentsProgress').style.display = 'block';
+            progressBar.style.width = '0%';
+            progressText.textContent = '0%';
+
+            let successCount = 0;
+            let errorCount = 0;
+
+            for (let i = 0; i < currentUploadData.length; i++) {
+                const student = currentUploadData[i];
+                
+                try {
+                    // Validate required fields
+                    if (!student.exam_no || !student.name || !student.class_id || !student.gender || !student.pin) {
+                        errorCount++;
+                        continue;
+                    }
+
+                    // Insert student
+                    const { error } = await supabase
+                        .from('students')
+                        .insert([
+                            {
+                                exam_no: student.exam_no,
+                                name: student.name,
+                                class_id: parseInt(student.class_id),
+                                gender: student.gender,
+                                pin: student.pin.toString(),
+                                parent_phone: student.parent_phone || null
+                            }
+                        ]);
+
+                    if (error) {
+                        console.error('Error inserting student:', error);
+                        errorCount++;
+                    } else {
+                        successCount++;
+                    }
+
+                } catch (error) {
+                    console.error('Error:', error);
+                    errorCount++;
+                }
+
+                // Update progress
+                const progress = ((i + 1) / currentUploadData.length) * 100;
+                progressBar.style.width = progress + '%';
+                progressText.textContent = Math.round(progress) + '%';
+            }
+
+            // Show results
+            alert(`Upload completed!\n\nSuccess: ${successCount}\nErrors: ${errorCount}\n\nTotal: ${currentUploadData.length}`);
+
+            // Reset form
+            document.getElementById('studentsPreview').style.display = 'none';
+            document.getElementById('studentsProgress').style.display = 'none';
+            document.getElementById('studentsFile').value = '';
+            currentUploadData = [];
+        }
+
+        // Initialize with students section
+        showUploadSection('students');
+    </script>
+</body>
+</html>

@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Glorious Destiny Schools</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <style>
+        :root {
+            --oxford-blue: #002147;
+            --accent-gold: #D4AF37;
+            --glass-bg: rgba(255, 255, 255, 0.15);
+            --glass-border: rgba(255, 255, 255, 0.25);
+            --light-bg: #f8f9fa;
+        }
+
+        body {
+            background: linear-gradient(135deg, #00172e, #00315c);
+            font-family: 'Segoe UI', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            min-height: 100vh;
+            padding: 0;
+            border-right: 1px solid var(--glass-border);
+        }
+
+        .sidebar-logo {
+            text-align: center;
+            padding: 25px 15px;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .sidebar-logo img {
+            height: 70px;
+            width: 70px;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .sidebar-logo h5 {
+            color: white;
+            margin-top: 10px;
+        }
+
+        .admin-info {
+            padding: 15px;
+            border-bottom: 1px solid var(--glass-border);
+            color: white;
+        }
+
+        .nav-link {
+            padding: 15px 20px;
+            color: rgba(255,255,255,0.8);
+            font-weight: 500;
+            border-left: 4px solid transparent;
+            transition: 0.3s;
+        }
+
+        .nav-link i {
+            width: 25px;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background: rgba(255,255,255,0.15);
+            border-left: 4px solid var(--accent-gold);
+            color: white;
+        }
+
+        /* MAIN CONTENT */
+        .main-content {
+            padding: 25px;
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid var(--glass-border);
+            color: white;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            border-left: 4px solid var(--accent-gold);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--accent-gold);
+            margin-bottom: 15px;
+        }
+
+        .table {
+            color: white;
+        }
+
+        .table thead {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .table-hover tbody tr:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        /* HIDE SECTIONS */
+        .page-section {
+            display: none;
+        }
+
+        .page-section.active {
+            display: block;
+            animation: fadeIn 0.45s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .btn-gold {
+            background: var(--accent-gold);
+            border: none;
+            font-weight: 600;
+            color: var(--oxford-blue);
+        }
+
+        .btn-gold:hover {
+            background: #be9d2f;
+            color: var(--oxford-blue);
+        }
+
+        .logout-btn {
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-control, .form-select {
+            background: rgba(255,255,255,0.9);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #00172e, #00315c);
+            color: white;
+            border: 1px solid var(--glass-border);
+        }
+
+        .modal-header {
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .modal-footer {
+            border-top: 1px solid var(--glass-border);
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container-fluid">
+    <div class="row">
+
+        <!-- SIDEBAR -->
+        <div class="col-md-3 col-lg-2 sidebar">
+            <div class="sidebar-logo">
+                <img src="images/logo.png" alt="School Logo">
+                <h5>Admin Panel</h5>
+                <small style="color: #eee;">Glorious Destiny Schools</small>
+            </div>
+
+            <div class="admin-info">
+                <h6 id="adminName">Loading...</h6>
+                <small id="adminRole" style="color: #ccc;">Administrator</small>
+            </div>
+
+            <nav class="nav flex-column mt-3">
+                <a class="nav-link active" href="#" data-section="dashboard">
+                    <i class="fas fa-home"></i> Dashboard
+                </a>
+                <a class="nav-link" href="#" data-section="students">
+                    <i class="fas fa-users"></i> Students
+                </a>
+                <a class="nav-link" href="#" data-section="teachers">
+                    <i class="fas fa-user-tie"></i> Teachers
+                </a>
+                <a class="nav-link" href="#" data-section="classes">
+                    <i class="fas fa-layer-group"></i> Classes
+                </a>
+                <a class="nav-link" href="#" data-section="subjects">
+                    <i class="fas fa-book"></i> Subjects
+                </a>
+                <a class="nav-link" href="#" data-section="sessions">
+                    <i class="fas fa-calendar"></i> Sessions & Terms
+                </a>
+                <a class="nav-link" href="#" data-section="results">
+                    <i class="fas fa-chart-bar"></i> Results Manager
+                </a>
+                <a class="nav-link" href="#" data-section="pins">
+                    <i class="fas fa-key"></i> PIN Generator
+                </a>
+                <a class="nav-link" href="#" data-section="reports">
+                    <i class="fas fa-file-alt"></i> Reports
+                </a>
+            </nav>
+
+            <div class="p-3">
+                <button class="btn btn-danger w-100 logout-btn" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+
+        <!-- MAIN CONTENT -->
+        <div class="col-md-9 col-lg-10 main-content">
+
+            <!-- DASHBOARD -->
+            <div id="dashboard" class="page-section active">
+                <div class="glass-card">
+                    <h3 class="section-title">Admin Dashboard Overview</h3>
+                    <p>Welcome back, <span id="adminNameDisplay" style="color: var(--accent-gold)">Admin</span>!</p>
+
+                    <div class="row mt-4 g-4">
+                        <div class="col-md-3">
+                            <div class="stat-card">
+                                <i class="fas fa-user-graduate fa-2x mb-3" style="color: var(--accent-gold);"></i>
+                                <h3 id="countStudents">0</h3>
+                                <p>Total Students</p>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <div class="stat-card">
+                                <i class="fas fa-chalkboard-teacher fa-2x mb-3" style="color: var(--accent-gold);"></i>
+                                <h3 id="countTeachers">0</h3>
+                                <p>Total Teachers</p>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <div class="stat-card">
+                                <i class="fas fa-school fa-2x mb-3" style="color: var(--accent-gold);"></i>
+                                <h3 id="countClasses">0</h3>
+                                <p>Total Classes</p>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <div class="stat-card">
+                                <i class="fas fa-book fa-2x mb-3" style="color: var(--accent-gold);"></i>
+                                <h3 id="countSubjects">0</h3>
+                                <p>Total Subjects</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="row mt-4">
+                        <div class="col-12">
+                            <div class="glass-card">
+                                <h5 class="section-title">Quick Actions</h5>
+                                <div class="row g-3">
+                                    <div class="col-md-3">
+                                        <button class="btn btn-gold w-100" onclick="showSection('students')">
+                                            <i class="fas fa-plus me-2"></i>Add Student
+                                        </button>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <button class="btn btn-gold w-100" onclick="showSection('teachers')">
+                                            <i class="fas fa-user-plus me-2"></i>Add Teacher
+                                        </button>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <button class="btn btn-gold w-100" onclick="showSection('pins')">
+                                            <i class="fas fa-key me-2"></i>Generate PINs
+                                        </button>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <button class="btn btn-gold w-100" onclick="showSection('reports')">
+                                            <i class="fas fa-download me-2"></i>Export Report
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STUDENTS -->
+            <div id="students" class="page-section">
+                <div class="glass-card">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h3 class="section-title mb-0">Manage Students</h3>
+                        <button class="btn btn-gold" data-bs-toggle="modal" data-bs-target="#addStudentModal">
+                            <i class="fas fa-plus"></i> Add Student
+                        </button>
+                    </div>
+
+                    <!-- Student Statistics -->
+                    <div class="row mb-4">
+                        <div class="col-md-2">
+                            <div class="stat-card text-center">
+                                <h5 class="mb-0" id="totalStudentsCount">0</h5>
+                                <small>Total</small>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="stat-card text-center">
+                                <h5 class="mb-0" id="preschoolCount">0</h5>
+                                <small>Preschool</small>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="stat-card text-center">
+                                <h5 class="mb-0" id="primaryCount">0</h5>
+                                <small>Primary</small>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="stat-card text-center">
+                                <h5 class="mb-0" id="jssCount">0</h5>
+                                <small>JSS</small>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="stat-card text-center">
+                                <h5 class="mb-0" id="sssCount">0</h5>
+                                <small>SSS</small>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="stat-card text-center">
+                                <h5 class="mb-0" id="maleCount">0</h5>
+                                <small>Male</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Exam No</th>
+                                    <th>Name</th>
+                                    <th>Class</th>
+                                    <th>Gender</th>
+                                    <th>PIN</th>
+                                    <th>Parent Phone</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="studentsTable">
+                                <!-- Students will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TEACHERS -->
+            <div id="teachers" class="page-section">
+                <div class="glass-card">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h3 class="section-title mb-0">Manage Teachers</h3>
+                        <button class="btn btn-gold" data-bs-toggle="modal" data-bs-target="#addTeacherModal">
+                            <i class="fas fa-plus"></i> Add Teacher
+                        </button>
+                    </div>
+
+                    <!-- Teacher Statistics -->
+                    <div class="row mb-4">
+                        <div class="col-md-3">
+                            <div class="stat-card text-center">
+                                <h4 class="mb-0" id="totalTeachersCount">0</h4>
+                                <small>Total Teachers</small>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stat-card text-center">
+                                <h4 class="mb-0" id="classTeachersCount">0</h4>
+                                <small>Class Teachers</small>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stat-card text-center">
+                                <h4 class="mb-0" id="subjectTeachersCount">0</h4>
+                                <small>Subject Teachers</small>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stat-card text-center">
+                                <h4 class="mb-0" id="adminTeachersCount">0</h4>
+                                <small>Admin Staff</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Teacher ID</th>
+                                    <th>Name</th>
+                                    <th>Role</th>
+                                    <th>Assigned Class</th>
+                                    <th>Subjects</th>
+                                    <th>Phone</th>
+                                    <th>PIN</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="teachersTable">
+                                <!-- Teachers will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CLASSES -->
+            <div id="classes" class="page-section">
+                <div class="glass-card">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h3 class="section-title mb-0">Manage Classes</h3>
+                        <button class="btn btn-gold" data-bs-toggle="modal" data-bs-target="#addClassModal">
+                            <i class="fas fa-plus"></i> Add Class
+                        </button>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Class Name</th>
+                                    <th>Level</th>
+                                    <th>Stream</th>
+                                    <th>Form Teacher</th>
+                                    <th>Students</th>
+                                    <th>CA System</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="classesTable">
+                                <!-- Classes will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUBJECTS -->
+            <div id="subjects" class="page-section">
+                <div class="glass-card">
+                    <h3 class="section-title">Manage Subjects</h3>
+                    <button class="btn btn-gold mb-3"><i class="fas fa-plus"></i> Add Subject</button>
+
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Code</th>
+                                    <th>Name</th>
+                                    <th>Levels</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="subjectsTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SESSIONS & TERMS -->
+            <div id="sessions" class="page-section">
+                <div class="glass-card">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h3 class="section-title mb-0">Academic Sessions & Terms</h3>
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-gold" data-bs-toggle="modal" data-bs-target="#addSessionModal">
+                                    <i class="fas fa-plus"></i> Add Session
+                                </button>
+                                <button class="btn btn-warning btn-sm" onclick="switchTerm(2)">
+                                    Switch to 2nd Term
+                                </button>
+                                <button class="btn btn-danger btn-sm" onclick="switchTerm(3)">
+                                    Switch to 3rd Term
+                                </button>
+                            </div>
+                        </div>
+
+                    <div class="alert alert-info mb-4">
+                        <i class="fas fa-info-circle me-2"></i>
+                        <strong>Current Active Session:</strong> <span id="currentSessionDisplay">None</span>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Session</th>
+                                    <th>Current Term</th>
+                                    <th>Status</th>
+                                    <th>Created</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="sessionsTable">
+                                <!-- Sessions will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RESULTS MANAGER -->
+            <div id="results" class="page-section">
+                <div class="glass-card">
+                    <h3 class="section-title">Results Manager</h3>
+                    <p>View, edit, or delete result entries.</p>
+                </div>
+            </div>
+
+            <!-- PIN GENERATOR -->
+            <div id="pins" class="page-section">
+                <div class="glass-card">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h3 class="section-title mb-0">PIN Generator</h3>
+                        <button class="btn btn-gold" data-bs-toggle="modal" data-bs-target="#generatePinsModal">
+                            <i class="fas fa-key"></i> Generate PINs
+                        </button>
+                    </div>
+
+                    <!-- PIN Statistics -->
+                    <div class="row mb-4">
+                        <div class="col-md-3">
+                            <div class="stat-card text-center">
+                                <h4 class="mb-0" id="totalPins">0</h4>
+                                <small>Total PINs</small>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stat-card text-center">
+                                <h4 class="mb-0" id="usedPins">0</h4>
+                                <small>Used PINs</small>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stat-card text-center">
+                                <h4 class="mb-0" id="unusedPins">0</h4>
+                                <small>Available PINs</small>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stat-card text-center">
+                                <h4 class="mb-0" id="revenue">₦0</h4>
+                                <small>Total Revenue</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>PIN</th>
+                                    <th>Student</th>
+                                    <th>Class</th>
+                                    <th>Term</th>
+                                    <th>Session</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th>Generated</th>
+                                </tr>
+                            </thead>
+                            <tbody id="pinsTable">
+                                <!-- PINs will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- REPORTS -->
+            <div id="reports" class="page-section">
+                <div class="glass-card">
+                    <h3 class="section-title">Reports & Analytics</h3>
+                    
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <div class="stat-card text-center h-100">
+                                <i class="fas fa-user-graduate fa-3x mb-3" style="color: var(--accent-gold);"></i>
+                                <h5>Student Report</h5>
+                                <p class="mb-3">Complete student list with details</p>
+                                <button class="btn btn-gold w-100" onclick="generateStudentReport()">
+                                    <i class="fas fa-download me-2"></i>Download
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="stat-card text-center h-100">
+                                <i class="fas fa-chalkboard-teacher fa-3x mb-3" style="color: var(--accent-gold);"></i>
+                                <h5>Teacher Report</h5>
+                                <p class="mb-3">Teaching staff and assignments</p>
+                                <button class="btn btn-gold w-100" onclick="generateTeacherReport()">
+                                    <i class="fas fa-download me-2"></i>Download
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="stat-card text-center h-100">
+                                <i class="fas fa-chart-bar fa-3x mb-3" style="color: var(--accent-gold);"></i>
+                                <h5>Results Report</h5>
+                                <p class="mb-3">Academic performance analytics</p>
+                                <button class="btn btn-gold w-100" onclick="generateResultsReport()">
+                                    <i class="fas fa-download me-2"></i>Download
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- MODALS -->
+
+<!-- Add Student Modal -->
+<div class="modal fade" id="addStudentModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Add New Student</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="addStudentForm">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Exam Number *</label>
+                                <input type="text" class="form-control" id="examNo" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Full Name *</label>
+                                <input type="text" class="form-control" id="studentName" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Class *</label>
+                                <select class="form-select" id="studentClass" required>
+                                    <option value="">Select Class</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Gender *</label>
+                                <select class="form-select" id="studentGender" required>
+                                    <option value="">Select Gender</option>
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">PIN *</label>
+                                <input type="text" class="form-control" id="studentPin" required maxlength="4">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Parent Phone</label>
+                                <input type="tel" class="form-control" id="parentPhone">
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-gold" onclick="addNewStudent()">Add Student</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Add Teacher Modal -->
+<div class="modal fade" id="addTeacherModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Add New Teacher</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="addTeacherForm">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Teacher ID *</label>
+                                <input type="text" class="form-control" id="teacherId" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Full Name *</label>
+                                <input type="text" class="form-control" id="teacherName" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Email Address</label>
+                                <input type="email" class="form-control" id="teacherEmail">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Phone Number</label>
+                                <input type="tel" class="form-control" id="teacherPhone">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Role *</label>
+                                <select class="form-select" id="teacherRole" required>
+                                    <option value="">Select Role</option>
+                                    <option value="class_teacher">Class Teacher</option>
+                                    <option value="subject_teacher">Subject Teacher</option>
+                                    <option value="admin">Administrator</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Security PIN *</label>
+                                <input type="text" class="form-control" id="teacherPin" required maxlength="4">
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-gold" onclick="addNewTeacher()">Add Teacher</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Add Class Modal -->
+<div class="modal fade" id="addClassModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Add New Class</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="addClassForm">
+                    <div class="mb-3">
+                        <label class="form-label">Class Name *</label>
+                        <input type="text" class="form-control" id="className" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Level *</label>
+                        <select class="form-select" id="classLevel" required>
+                            <option value="">Select Level</option>
+                            <option value="preschool">Preschool</option>
+                            <option value="nursery">Nursery</option>
+                            <option value="primary">Primary</option>
+                            <option value="jss">Junior Secondary (JSS)</option>
+                            <option value="sss">Senior Secondary (SSS)</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Stream</label>
+                        <select class="form-select" id="classStream">
+                            <option value="general">General</option>
+                            <option value="arts">Arts</option>
+                            <option value="science">Science</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-gold" onclick="addNewClass()">Add Class</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Add Session Modal -->
+<div class="modal fade" id="addSessionModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Add Academic Session</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="addSessionForm">
+                    <div class="mb-3">
+                        <label class="form-label">Session Name *</label>
+                        <input type="text" class="form-control" id="sessionName" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Current Term *</label>
+                        <select class="form-select" id="currentTerm" required>
+                            <option value="1">First Term</option>
+                            <option value="2">Second Term</option>
+                            <option value="3">Third Term</option>
+                        </select>
+                    </div>
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" id="setActive">
+                        <label class="form-check-label">Set as current active session</label>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-gold" onclick="addNewSession()">Add Session</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Generate PINs Modal -->
+<div class="modal fade" id="generatePinsModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Generate Result PINs</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="generatePinsForm">
+                    <div class="mb-3">
+                        <label class="form-label">For Class</label>
+                        <select class="form-select" id="pinClass">
+                            <option value="all">All Classes</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Academic Session</label>
+                        <select class="form-select" id="pinSession" required>
+                            <option value="">Select Session</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Term</label>
+                        <select class="form-select" id="pinTerm" required>
+                            <option value="1">First Term</option>
+                            <option value="2">Second Term</option>
+                            <option value="3">Third Term</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">PIN Price (₦)</label>
+                        <input type="number" class="form-control" id="pinPrice" value="500" min="0">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-gold" onclick="generatePins()">Generate PINs</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SCRIPTS -->
+
+            <!-- Confirmation Modal (used for replacing window.confirm) -->
+            <div class="modal fade" id="confirmModal" tabindex="-1">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="confirmModalTitle">Please confirm</h5>
+                            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body" id="confirmModalBody">
+                            Are you sure?
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" id="confirmCancelBtn" data-bs-dismiss="modal">Cancel</button>
+                            <button type="button" class="btn btn-primary" id="confirmOkBtn">Confirm</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Toast container -->
+            <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1080;">
+                <div id="toastContainer"></div>
+            </div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+// Supabase Configuration
+const SUPABASE_URL = 'https://vwuigtxxnmteqrixkkul.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZ3dWlndHh4bm10ZXFyaXhra3VsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjM0NTYzNDQsImV4cCI6MjA3OTAzMjM0NH0.e7eNj_4AB3AHeJFxGrZotO6y_g9lx54UsJHAAHlhwWs';
+const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const adminSession = sessionStorage.getItem("adminData");
+if (!adminSession) {
+    window.location.href = "admin-login.html";
+}
+const admin = JSON.parse(adminSession);
+document.getElementById("adminName").textContent = admin.name;
+
+
+// Global Variables
+let currentAdmin = null;
+
+// Initialize the application
+document.addEventListener('DOMContentLoaded', function() {
+    checkAdminAuth();
+    setupEventListeners();
+});
+
+// Check if admin is authenticated
+async function checkAdminAuth() {
+    const adminData = JSON.parse(sessionStorage.getItem('adminData'));
+    
+    if (!adminData) {
+        window.location.href = 'admin-login.html';
+        return;
+    }
+    
+    currentAdmin = adminData;
+    document.getElementById('adminName').textContent = adminData.name;
+    document.getElementById('adminNameDisplay').textContent = adminData.name;
+    document.getElementById('adminRole').textContent = adminData.role.toUpperCase();
+    
+    // Load initial data
+    loadDashboardStats();
+    loadStudents();
+    loadTeachers();
+    loadClasses();
+    loadSessions();
+}
+
+// Setup event listeners
+function setupEventListeners() {
+    // Navigation
+    document.querySelectorAll('.nav-link').forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            const section = this.getAttribute('data-section');
+            showSection(section);
+            
+            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+            this.classList.add('active');
+        });
+    });
+    
+    // Logout
+    document.getElementById('logoutBtn').addEventListener('click', function() {
+        sessionStorage.removeItem('adminData');
+        window.location.href = 'admin-login.html';
+    });
+}
+
+// Show section function
+function showSection(sectionId) {
+    document.querySelectorAll('.page-section').forEach(section => {
+        section.classList.remove('active');
+    });
+    document.getElementById(sectionId).classList.add('active');
+}
+
+// Load dashboard statistics
+async function loadDashboardStats() {
+    try {
+        // Count students
+        const { count: studentCount } = await supabase
+            .from('students')
+            .select('*', { count: 'exact', head: true });
+        
+        // Count teachers
+        const { count: teacherCount } = await supabase
+            .from('teachers')
+            .select('*', { count: 'exact', head: true });
+        
+        // Count classes
+        const { count: classCount } = await supabase
+            .from('classes')
+            .select('*', { count: 'exact', head: true });
+        
+        // Count subjects
+        const { count: subjectCount } = await supabase
+            .from('subjects')
+            .select('*', { count: 'exact', head: true });
+        
+        // Update statistics
+        document.getElementById('countStudents').textContent = studentCount || 0;
+        document.getElementById('countTeachers').textContent = teacherCount || 0;
+        document.getElementById('countClasses').textContent = classCount || 0;
+        document.getElementById('countSubjects').textContent = subjectCount || 0;
+        
+    } catch (error) {
+        console.error('Error loading dashboard stats:', error);
+    }
+}
+
+// ========== STUDENT MANAGEMENT ========== //
+
+async function loadStudents() {
+    try {
+        const { data: students, error } = await supabase
+            .from('students')
+            .select(`
+                *,
+                classes(class_name, level)
+            `)
+            .order('exam_no');
+        
+        if (error) throw error;
+        
+        const tbody = document.getElementById('studentsTable');
+        tbody.innerHTML = '';
+        
+        // Count students by level and gender
+        const levelCounts = { preschool: 0, nursery: 0, primary: 0, jss: 0, sss: 0 };
+        let maleCount = 0;
+        
+        students.forEach(student => {
+            const level = student.classes?.level || 'unknown';
+            if (levelCounts[level] !== undefined) {
+                levelCounts[level]++;
+            }
+            
+            if (student.gender === 'male') maleCount++;
+            
+            const row = `
+                <tr>
+                    <td><strong>${student.exam_no}</strong></td>
+                    <td>${student.name}</td>
+                    <td>${student.classes?.class_name || 'N/A'}</td>
+                    <td>${student.gender}</td>
+                    <td>${student.pin}</td>
+                    <td>${student.parent_phone || 'N/A'}</td>
+                    <td>
+                        <button class="btn btn-sm btn-outline-light me-1" onclick="editStudent('${student.id}')">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="btn btn-sm btn-outline-danger" onclick="deleteStudent('${student.id}')">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+            `;
+            tbody.innerHTML += row;
+        });
+        
+        // Update statistics
+        document.getElementById('totalStudentsCount').textContent = students.length;
+        document.getElementById('preschoolCount').textContent = levelCounts.preschool;
+        document.getElementById('primaryCount').textContent = levelCounts.primary;
+        document.getElementById('jssCount').textContent = levelCounts.jss;
+        document.getElementById('sssCount').textContent = levelCounts.sss;
+        document.getElementById('maleCount').textContent = maleCount;
+        
+    } catch (error) {
+        console.error('Error loading students:', error);
+    }
+}
+
+async function addNewStudent() {
+    const examNo = document.getElementById('examNo').value.trim();
+    const name = document.getElementById('studentName').value.trim();
+    const classId = document.getElementById('studentClass').value;
+    const gender = document.getElementById('studentGender').value;
+    const pin = document.getElementById('studentPin').value;
+    const parentPhone = document.getElementById('parentPhone').value.trim();
+
+    if (!examNo || !name || !classId || !gender || !pin) {
+        showToast('Please fill all required fields', 'warning');
+        return;
+    }
+
+    try {
+        const { error } = await supabase
+            .from('students')
+            .insert([
+                {
+                    exam_no: examNo,
+                    name: name,
+                    class_id: classId,
+                    gender: gender,
+                    pin: pin,
+                    parent_phone: parentPhone || null
+                }
+            ]);
+
+        if (error) throw error;
+
+    bootstrap.Modal.getInstance(document.getElementById('addStudentModal')).hide();
+    document.getElementById('addStudentForm').reset();
+        
+    showToast('Student added successfully!', 'success');
+    loadStudents();
+    loadDashboardStats();
+
+    } catch (error) {
+        console.error('Error adding student:', error);
+        showToast('Error adding student: ' + error.message, 'danger');
+    }
+}
+
+async function deleteStudent(studentId) {
+    const ok = await showConfirm('Delete Student', 'Are you sure you want to delete this student?', 'Yes, delete', 'Cancel');
+    if (!ok) return;
+
+    try {
+        const { error } = await supabase
+            .from('students')
+            .delete()
+            .eq('id', studentId);
+
+        if (error) throw error;
+
+        showToast('Student deleted successfully!', 'success');
+        loadStudents();
+        loadDashboardStats();
+
+    } catch (error) {
+        console.error('Error deleting student:', error);
+        showToast('Error deleting student: ' + error.message, 'danger');
+    }
+}
+
+// ========== TEACHER MANAGEMENT ========== //
+
+async function loadTeachers() {
+    try {
+        const { data: teachers, error } = await supabase
+            .from('teachers')
+            .select(`
+                *,
+                classes(class_name)
+            `)
+            .order('name');
+        
+        if (error) throw error;
+        
+        const tbody = document.getElementById('teachersTable');
+        tbody.innerHTML = '';
+        
+        // Count teachers by role
+        const roleCounts = { class_teacher: 0, subject_teacher: 0, admin: 0 };
+        
+        teachers.forEach(teacher => {
+            roleCounts[teacher.role] = (roleCounts[teacher.role] || 0) + 1;
+            
+            const row = `
+                <tr>
+                    <td><strong>${teacher.teacher_id}</strong></td>
+                    <td>${teacher.name}</td>
+                    <td>
+                        <span class="badge ${teacher.role === 'admin' ? 'bg-danger' : teacher.role === 'class_teacher' ? 'bg-primary' : 'bg-success'}">
+                            ${teacher.role.replace('_', ' ').toUpperCase()}
+                        </span>
+                    </td>
+                    <td>${teacher.classes?.class_name || 'Not Assigned'}</td>
+                    <td>All Subjects</td>
+                    <td>${teacher.phone_number || 'N/A'}</td>
+                    <td>${teacher.pin}</td>
+                    <td>
+                        <button class="btn btn-sm btn-outline-light me-1" onclick="editTeacher('${teacher.id}')">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="btn btn-sm btn-outline-danger" onclick="deleteTeacher('${teacher.id}')">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+            `;
+            tbody.innerHTML += row;
+        });
+        
+        // Update statistics
+        document.getElementById('totalTeachersCount').textContent = teachers.length;
+        document.getElementById('classTeachersCount').textContent = roleCounts.class_teacher;
+        document.getElementById('subjectTeachersCount').textContent = roleCounts.subject_teacher;
+        document.getElementById('adminTeachersCount').textContent = roleCounts.admin;
+        
+    } catch (error) {
+        console.error('Error loading teachers:', error);
+    }
+}
+
+async function addNewTeacher() {
+    const teacherId = document.getElementById('teacherId').value.trim();
+    const name = document.getElementById('teacherName').value.trim();
+    const email = document.getElementById('teacherEmail').value.trim();
+    const phone = document.getElementById('teacherPhone').value.trim();
+    const role = document.getElementById('teacherRole').value;
+    const pin = document.getElementById('teacherPin').value;
+
+    if (!teacherId || !name || !role || !pin) {
+        showToast('Please fill all required fields', 'warning');
+        return;
+    }
+
+    try {
+        const { error } = await supabase
+            .from('teachers')
+            .insert([
+                {
+                    teacher_id: teacherId,
+                    name: name,
+                    email: email || null,
+                    phone_number: phone || null,
+                    pin: pin,
+                    role: role
+                }
+            ]);
+
+        if (error) throw error;
+
+    bootstrap.Modal.getInstance(document.getElementById('addTeacherModal')).hide();
+    document.getElementById('addTeacherForm').reset();
+        
+    showToast('Teacher added successfully!', 'success');
+    loadTeachers();
+    loadDashboardStats();
+
+    } catch (error) {
+        console.error('Error adding teacher:', error);
+        showToast('Error adding teacher: ' + error.message, 'danger');
+    }
+}
+
+async function deleteTeacher(teacherId) {
+    const ok = await showConfirm('Delete Teacher', 'Are you sure you want to delete this teacher?', 'Yes, delete', 'Cancel');
+    if (!ok) return;
+
+    try {
+        const { error } = await supabase
+            .from('teachers')
+            .delete()
+            .eq('id', teacherId);
+
+        if (error) throw error;
+
+        showToast('Teacher deleted successfully!', 'success');
+        loadTeachers();
+        loadDashboardStats();
+
+    } catch (error) {
+        console.error('Error deleting teacher:', error);
+        showToast('Error deleting teacher: ' + error.message, 'danger');
+    }
+}
+
+// ========== CLASS MANAGEMENT ========== //
+
+async function loadClasses() {
+    try {
+        const { data: classes, error } = await supabase
+            .from('classes')
+            .select('*')
+            .order('class_name');
+        
+        if (error) throw error;
+        
+        const tbody = document.getElementById('classesTable');
+        tbody.innerHTML = '';
+        
+        // Also load classes for student dropdown
+        const studentClassSelect = document.getElementById('studentClass');
+        studentClassSelect.innerHTML = '<option value="">Select Class</option>';
+        
+        for (const cls of classes) {
+            const studentCount = await countStudentsInClass(cls.id);
+            
+            const row = `
+                <tr>
+                    <td><strong>${cls.class_name}</strong></td>
+                    <td><span class="text-capitalize">${cls.level}</span></td>
+                    <td><span class="text-capitalize">${cls.stream}</span></td>
+                    <td>Not Assigned</td>
+                    <td><span class="badge bg-primary">${studentCount}</span></td>
+                    <td>2 CA</td>
+                    <td>
+                        <button class="btn btn-sm btn-outline-light me-1" onclick="editClass('${cls.id}')">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="btn btn-sm btn-outline-danger" onclick="deleteClass('${cls.id}')">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+            `;
+            tbody.innerHTML += row;
+            
+            // Add to student class dropdown
+            studentClassSelect.innerHTML += `<option value="${cls.id}">${cls.class_name}</option>`;
+        }
+        
+    } catch (error) {
+        console.error('Error loading classes:', error);
+    }
+}
+
+async function countStudentsInClass(classId) {
+    const { count, error } = await supabase
+        .from('students')
+        .select('*', { count: 'exact', head: true })
+        .eq('class_id', classId);
+    
+    return count || 0;
+}
+
+async function addNewClass() {
+    const className = document.getElementById('className').value.trim();
+    const level = document.getElementById('classLevel').value;
+    const stream = document.getElementById('classStream').value;
+
+    if (!className || !level) {
+        showToast('Please fill all required fields', 'warning');
+        return;
+    }
+
+    try {
+        const { error } = await supabase
+            .from('classes')
+            .insert([
+                {
+                    class_name: className,
+                    level: level,
+                    stream: stream
+                }
+            ]);
+
+        if (error) throw error;
+
+    bootstrap.Modal.getInstance(document.getElementById('addClassModal')).hide();
+    document.getElementById('addClassForm').reset();
+        
+    showToast('Class added successfully!', 'success');
+    loadClasses();
+    loadDashboardStats();
+
+    } catch (error) {
+        console.error('Error adding class:', error);
+        showToast('Error adding class: ' + error.message, 'danger');
+    }
+}
+
+// ========== SESSION MANAGEMENT ========== //
+
+async function loadSessions() {
+    try {
+        const { data: sessions, error } = await supabase
+            .from('academic_sessions')
+            .select('*')
+            .order('session_name', { ascending: false });
+
+        if (error) throw error;
+
+        const tbody = document.getElementById('sessionsTable');
+        tbody.innerHTML = '';
+
+        let currentSession = '';
+
+        sessions.forEach(session => {
+            if (session.is_active) currentSession = session.session_name;
+
+            const row = `
+                <tr>
+                    <td><strong>${session.session_name}</strong></td>
+                    <td>Term ${session.current_term}</td>
+                    <td>
+                        <span class="badge ${session.is_active ? 'bg-success' : 'bg-secondary'}">
+                            ${session.is_active ? 'Active' : 'Inactive'}
+                        </span>
+                    </td>
+                    <td>${new Date(session.created_at).toLocaleDateString()}</td>
+                    <td>
+                        ${!session.is_active ? `
+                            <button class="btn btn-sm btn-success me-1" onclick="activateSession('${session.id}')">
+                                Activate
+                            </button>
+                        ` : ''}
+                        <button class="btn btn-sm btn-outline-danger" onclick="deleteSession('${session.id}')">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+            `;
+
+            tbody.innerHTML += row;
+        });
+
+        document.getElementById('currentSessionDisplay').textContent =
+            currentSession || 'No active session';
+
+    } catch (error) {
+        console.error('Error loading sessions:', error);
+    }
+}
+
+async function addNewSession() {
+    const sessionName = document.getElementById('sessionName').value.trim();
+    const currentTerm = document.getElementById('currentTerm').value;
+    const setActive = document.getElementById('setActive').checked;
+
+    if (!sessionName) {
+        alert('Please enter session name');
+        return;
+    }
+
+    try {
+        // If setting as active, confirm and optionally deactivate all other sessions
+        let willSetActive = setActive;
+            if (setActive) {
+                const ok = await showConfirm(
+                    'Set Active Session',
+                    `Set "${sessionName}" as the active session? This will deactivate any currently active session.`,
+                    'Yes, set active',
+                    'No'
+                );
+                if (!ok) {
+                    willSetActive = false; // proceed but don't make it active
+                } else {
+                    const { error: deactErr } = await supabase
+                        .from('academic_sessions')
+                        .update({ is_active: false })
+                        .neq('is_active', false);
+                    if (deactErr) {
+                        showToast('Error deactivating other sessions: ' + deactErr.message, 'danger');
+                        return;
+                    }
+                }
+            }
+
+        const { error } = await supabase
+            .from('academic_sessions')
+            .insert([
+                {
+                    session_name: sessionName,
+                    current_term: parseInt(currentTerm),
+                    is_active: willSetActive
+                }
+            ]);
+
+    if (error) throw error;
+
+    bootstrap.Modal.getInstance(document.getElementById('addSessionModal')).hide();
+    document.getElementById('addSessionForm').reset();
+        
+    showToast('Academic session added successfully!', 'success');
+    loadSessions();
+
+    } catch (error) {
+        console.error('Error adding session:', error);
+        alert('Error adding session: ' + error.message);
+    }
+}
+
+// ========== PLACEHOLDER FUNCTIONS ========== //
+
+function editStudent(studentId) {
+    showToast('Edit student feature coming soon! Student ID: ' + studentId, 'info');
+}
+
+function editTeacher(teacherId) {
+    showToast('Edit teacher feature coming soon! Teacher ID: ' + teacherId, 'info');
+}
+
+function editClass(classId) {
+    showToast('Edit class feature coming soon! Class ID: ' + classId, 'info');
+}
+
+function deleteClass(classId) {
+    (async () => {
+        const ok = await showConfirm('Delete Class', 'Are you sure you want to delete this class?', 'Yes, delete', 'Cancel');
+        if (!ok) return;
+        showToast('Delete class feature coming soon! Class ID: ' + classId, 'info');
+    })();
+}
+
+async function activateSession(sessionId) {
+    // fetch session name for a better confirmation message
+    const { data: sess, error: sErr } = await supabase
+        .from('academic_sessions')
+        .select('session_name')
+        .eq('id', sessionId)
+        .single();
+
+    const sessName = sess?.session_name || sessionId;
+    const ok = await showConfirm(
+        'Activate Session',
+        `Activate session "${sessName}"? This will deactivate any other active session.`,
+        'Yes, activate',
+        'Cancel'
+    );
+    if (!ok) return;
+
+    // deactivate all
+    const { error: deactErr } = await supabase.from('academic_sessions').update({ is_active: false });
+    if (deactErr) {
+        showToast('Error deactivating sessions: ' + deactErr.message, 'danger');
+        return;
+    }
+
+    // activate selected
+    const { error } = await supabase
+        .from('academic_sessions')
+        .update({ is_active: true })
+        .eq('id', sessionId);
+
+    if (error) {
+        showToast("Error activating session: " + error.message, 'danger');
+        return;
+    }
+
+    showToast("Session activated successfully!", 'success');
+    loadSessions();
+}
+
+async function deleteSession(sessionId) {
+    const ok = await showConfirm('Delete Session', 'Are you sure you want to delete this session?', 'Yes, delete', 'Cancel');
+    if (!ok) return;
+    showToast('Delete session feature coming soon! Session ID: ' + sessionId, 'info');
+}
+
+function generatePins() {
+    showToast('PIN generation feature coming soon!', 'info');
+}
+
+async function switchTerm(termNumber) {
+    const { data: active, error: err1 } = await supabase
+        .from("academic_sessions")
+        .select("*")
+        .eq("is_active", true)
+        .single();
+
+    if (err1 || !active) {
+        showToast("No active session found.", 'warning');
+        return;
+    }
+
+    const ok = await showConfirm(
+        'Switch Term',
+        `Switch active session "${active.session_name}" to Term ${termNumber}? This will change the current term for the active session.`,
+        'Yes, switch',
+        'Cancel'
+    );
+    if (!ok) return;
+
+    const { error } = await supabase
+        .from("academic_sessions")
+        .update({ current_term: termNumber })
+        .eq("id", active.id);
+
+    if (error) {
+        showToast("Error updating term: " + error.message, 'danger');
+        return;
+    }
+
+    showToast(`Term switched to Term ${termNumber}!`, 'success');
+    loadSessions();
+}
+
+function generateStudentReport() {
+    showToast('Student report generation feature coming soon!', 'info');
+}
+
+function generateTeacherReport() {
+    showToast('Teacher report generation feature coming soon!', 'info');
+}
+
+function generateResultsReport() {
+    showToast('Results report generation feature coming soon!', 'info');
+}
+
+// Helper: show a Bootstrap confirm modal and return a Promise<boolean>
+function showConfirm(title, message, okText = 'Confirm', cancelText = 'Cancel') {
+    return new Promise(resolve => {
+        const modalEl = document.getElementById('confirmModal');
+        const modalTitle = document.getElementById('confirmModalTitle');
+        const modalBody = document.getElementById('confirmModalBody');
+        const okBtn = document.getElementById('confirmOkBtn');
+        const cancelBtn = document.getElementById('confirmCancelBtn');
+
+        modalTitle.textContent = title || 'Please confirm';
+        modalBody.textContent = message || '';
+        okBtn.textContent = okText;
+        cancelBtn.textContent = cancelText;
+
+        const bsModal = new bootstrap.Modal(modalEl, { backdrop: 'static' });
+
+        function cleanup(result) {
+            okBtn.removeEventListener('click', onOk);
+            cancelBtn.removeEventListener('click', onCancel);
+            modalEl.removeEventListener('hidden.bs.modal', onHidden);
+            resolve(result);
+        }
+
+        function onOk() {
+            bsModal.hide();
+            cleanup(true);
+        }
+
+        function onCancel() {
+            bsModal.hide();
+            cleanup(false);
+        }
+
+        function onHidden() {
+            // If modal closed by X or backdrop, treat as cancel
+            cleanup(false);
+        }
+
+        okBtn.addEventListener('click', onOk);
+        cancelBtn.addEventListener('click', onCancel);
+        modalEl.addEventListener('hidden.bs.modal', onHidden);
+
+        bsModal.show();
+    });
+}
+
+// Helper: show a Bootstrap toast (type: 'success'|'danger'|'info'|'warning')
+function showToast(message, type = 'info', delay = 3000) {
+    const container = document.getElementById('toastContainer');
+    const toastId = 'toast-' + Date.now();
+
+    const bgClass = type === 'success' ? 'bg-success text-white' : type === 'danger' ? 'bg-danger text-white' : type === 'warning' ? 'bg-warning text-dark' : 'bg-info text-white';
+
+    const toastEl = document.createElement('div');
+    toastEl.className = `toast ${bgClass}`;
+    toastEl.id = toastId;
+    toastEl.setAttribute('role', 'alert');
+    toastEl.setAttribute('aria-live', 'assertive');
+    toastEl.setAttribute('aria-atomic', 'true');
+    toastEl.style.minWidth = '200px';
+
+    toastEl.innerHTML = `
+        <div class="d-flex">
+            <div class="toast-body">${message}</div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    `;
+
+    container.appendChild(toastEl);
+
+    const bsToast = new bootstrap.Toast(toastEl, { delay });
+    bsToast.show();
+
+    // remove from DOM after hidden
+    toastEl.addEventListener('hidden.bs.toast', () => {
+        toastEl.remove();
+    });
+}
+</script>
+
+</body>
+</html>

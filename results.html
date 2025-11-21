@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Glorious Destiny International School - Result Checker</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&family=Montserrat:wght@600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --oxford-blue: #002147;
+      --accent-gold: #D4AF37;
+      --light-bg: #f8f9fa;
+    }
+    
+    body {
+      font-family: 'Lora', serif;
+      background: #f0f6ff;
+      margin: 0;
+      padding: 0;
+      line-height: 1.8;
+      position: relative;
+    }
+    
+    /* School Logo Watermark - FIXED */
+    .watermark {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      opacity: 0.08;
+      z-index: -1;
+      pointer-events: none;
+    }
+    
+    .watermark img {
+      width: 400px;
+      height: 400px;
+      object-fit: contain;
+    }
+    
+    /* For printed results */
+    @media print {
+      .watermark {
+        opacity: 0.12;
+      }
+      .watermark img {
+        width: 500px;
+        height: 500px;
+      }
+    }
+    
+    h1, h2, h3, h4 {
+      font-family: 'Montserrat', sans-serif;
+    }
+    
+    .navbar {
+      background-color: var(--oxford-blue) !important;
+      border-bottom: 3px solid var(--accent-gold);
+    }
+    
+    .school-header {
+      background: var(--oxford-blue);
+      color: white;
+      text-align: center;
+      padding: 30px 20px;
+      margin-bottom: 30px;
+    }
+    
+    .container-card {
+      background: white;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      margin-bottom: 30px;
+      position: relative;
+      z-index: 1;
+    }
+    
+    .btn-primary {
+      background: var(--oxford-blue);
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      font-weight: 600;
+    }
+    
+    .btn-primary:hover {
+      background: #001a36;
+    }
+    
+    .btn-success {
+      background: var(--accent-gold);
+      color: var(--oxford-blue);
+      border: none;
+      font-weight: 600;
+    }
+    
+    .btn-success:hover {
+      background: #c19b2e;
+    }
+    
+    .error-message {
+      color: #dc3545;
+      text-align: center;
+      margin: 10px 0;
+      padding: 10px;
+      background: #f8d7da;
+      border-radius: 4px;
+      display: none;
+    }
+    
+    .success-message {
+      color: #198754;
+      text-align: center;
+      margin: 10px 0;
+      padding: 10px;
+      background: #d1e7dd;
+      border-radius: 4px;
+      display: none;
+    }
+    
+    .loading {
+      text-align: center;
+      margin: 20px 0;
+      display: none;
+    }
+    
+    .student-info {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+    
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+      padding: 15px;
+      background: #f0f8ff;
+      border-radius: 8px;
+    }
+    
+    .summary-item {
+      text-align: center;
+    }
+    
+    .summary-value {
+      font-size: 20px;
+      font-weight: bold;
+    }
+    
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+    }
+    
+    table, th, td {
+      border: 1px solid #ddd;
+    }
+    
+    th, td {
+      padding: 12px;
+      text-align: center;
+    }
+    
+    th {
+      background: var(--oxford-blue);
+      color: white;
+    }
+    
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #resultCard, #resultCard * {
+        visibility: visible;
+      }
+      #resultCard {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: white;
+        box-shadow: none;
+      }
+      .action-buttons {
+        display: none;
+      }
+    }
+    
+    .form-control:focus {
+      border-color: var(--accent-gold);
+      box-shadow: 0 0 0 0.25rem rgba(212, 175, 55, 0.25);
+    }
+    
+    .result-header {
+      text-align: center;
+      margin-bottom: 30px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid var(--accent-gold);
+    }
+    
+    .school-logo-result {
+      height: 80px;
+      margin-bottom: 15px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Watermark - FIXED -->
+  <div class="watermark">
+    <img src="images/logo.png" alt="School Logo Watermark">
+  </div>
+
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <img src="images/logo.png" alt="Glorious Destiny Int'l Schools" class="rounded-circle" style="height: 50px; width: 50px; object-fit: cover;">
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="about.html">About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="admissions.html">Admissions</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="results.html">Results</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="contact.html">Contact</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <header class="school-header">
+    <div class="container">
+      <h1 class="display-5">Glorious Destiny International School</h1>
+      <p class="lead">Building Character And Capacity</p>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <div class="container">
+    <div class="container-card">
+      <h2 class="text-center mb-4">GDIS Student Result Checker</h2>
+      
+      <div class="error-message" id="errorMessage"></div>
+      <div class="success-message" id="successMessage"></div>
+      
+      <div class="row g-3">
+        <div class="col-md-3">
+          <label for="examNo" class="form-label">Exam Number</label>
+          <input type="text" class="form-control" id="examNo" placeholder="Enter exam number" autocomplete="off">
+        </div>
+        
+        <div class="col-md-3">
+          <label for="pin" class="form-label">PIN</label>
+          <input type="password" class="form-control" id="pin" placeholder="Enter PIN" autocomplete="off">
+        </div>
+        
+        <div class="col-md-3">
+          <label for="sessionSelect" class="form-label">Academic Session</label>
+          <select class="form-select" id="sessionSelect">
+            <option value="">Loading sessions...</option>
+          </select>
+        </div>
+        
+        <div class="col-md-3">
+          <label for="termSelect" class="form-label">Term</label>
+          <select class="form-select" id="termSelect">
+            <option value="1">First Term</option>
+            <option value="2">Second Term</option>
+            <option value="3">Third Term</option>
+          </select>
+        </div>
+      </div>
+      
+      <div class="text-center mt-4">
+        <button id="checkResultBtn" class="btn btn-primary btn-lg">Check Result</button>
+      </div>
+      
+      <div class="loading" id="loadingIndicator">
+        <div class="spinner-border text-primary" role="status">
+          <span class="visually-hidden">Loading...</span>
+        </div>
+        <p class="mt-2">Fetching your results...</p>
+      </div>
+    </div>
+
+    <!-- Results Card -->
+    <div id="resultCard" class="container-card" style="display: none;">
+      <div class="result-header">
+        <img src="images/logo.png" alt="School Logo" class="school-logo-result">
+        <h2>Student Academic Performance Report</h2>
+        <p class="lead">Glorious Destiny International Schools</p>
+      </div>
+      
+      <div class="student-info">
+        <div class="info-item">
+          <strong>Name:</strong>
+          <span id="studentName">-</span>
+        </div>
+        <div class="info-item">
+          <strong>Exam No:</strong>
+          <span id="studentExamNo">-</span>
+        </div>
+        <div class="info-item">
+          <strong>Gender:</strong>
+          <span id="studentGender">-</span>
+        </div>
+        <div class="info-item">
+          <strong>Class:</strong>
+          <span id="studentClass">-</span>
+        </div>
+        <div class="info-item">
+          <strong>Academic Session:</strong>
+          <span id="academicSession">-</span>
+        </div>
+        <div class="info-item">
+          <strong>Term:</strong>
+          <span id="currentTerm">-</span>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table id="resultTable" class="table table-bordered">
+          <thead>
+            <tr>
+              <th>Subject</th>
+              <th>CA1(20)</th>
+              <th>CA2(20)</th>
+              <th>CA3(20)</th>
+              <th>Exam(40)</th>
+              <th>Total(100)</th>
+              <th>Grade</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div class="summary">
+        <div class="summary-item">
+          <span>Total Subjects</span>
+          <div class="summary-value" id="totalSubjects">-</div>
+        </div>
+        <div class="summary-item">
+          <span>Grand Total</span>
+          <div class="summary-value" id="grandTotal">-</div>
+        </div>
+        <div class="summary-item">
+          <span>Average %</span>
+          <div class="summary-value" id="average">-</div>
+        </div>
+      </div>
+      
+      <div class="text-center mt-4">
+        <button class="btn btn-success me-3" id="printResultBtn">
+          <i class="fas fa-print me-2"></i>Print Result
+        </button>
+        <button class="btn btn-primary" id="newSearchBtn">
+          <i class="fas fa-search me-2"></i>New Search
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-white py-4 mt-5">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-12 text-center">
+          <p class="mb-0">&copy; 2025 Glorious Destiny International School. All rights reserved.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  // ✅ Correct Supabase Connection
+  const SUPABASE_URL = "https://vwuigtxxnmteqrixkkul.supabase.co";
+  const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZ3dWlndHh4bm10ZXFyaXhra3VsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjM0NTYzNDQsImV4cCI6MjA3OTAzMjM0NH0.e7eNj_4AB3AHeJFxGrZotO6y_g9lx54UsJHAAHlhwWs";
+
+  const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+  // DOM elements
+  const examNoInput = document.getElementById('examNo');
+  const pinInput = document.getElementById('pin');
+  const sessionSelect = document.getElementById('sessionSelect');
+  const termSelect = document.getElementById('termSelect');
+  const checkResultBtn = document.getElementById('checkResultBtn');
+  const resultCard = document.getElementById('resultCard');
+  const errorMessage = document.getElementById('errorMessage');
+  const successMessage = document.getElementById('successMessage');
+  const loadingIndicator = document.getElementById('loadingIndicator');
+
+  // Load Sessions
+  document.addEventListener("DOMContentLoaded", async () => {
+    await loadSessions();
+    checkResultBtn.addEventListener("click", getResult);
+  });
+
+  async function loadSessions() {
+    const { data, error } = await supabase
+      .from("academic_sessions")
+      .select("*")
+      .order("session_name", { ascending: false });
+
+    if (error || !data.length) {
+      sessionSelect.innerHTML = `<option value="">Error loading sessions</option>`;
+      return;
+    }
+
+    sessionSelect.innerHTML = `<option value="">Select Session</option>`;
+    data.forEach(s => {
+      sessionSelect.innerHTML += `<option value="${s.id}">${s.session_name}</option>`;
+    });
+  }
+
+  function showError(msg) {
+    errorMessage.textContent = msg;
+    errorMessage.style.display = "block";
+    successMessage.style.display = "none";
+  }
+
+  function showSuccess(msg) {
+    successMessage.textContent = msg;
+    successMessage.style.display = "block";
+    errorMessage.style.display = "none";
+  }
+
+  function hideMessages() {
+    errorMessage.style.display = "none";
+    successMessage.style.display = "none";
+  }
+
+  function validateForm() {
+    hideMessages();
+    if (!examNoInput.value.trim()) return showError("Enter exam number");
+    if (!pinInput.value.trim()) return showError("Enter PIN");
+    if (!sessionSelect.value) return showError("Select session");
+    return true;
+  }
+
+  // MAIN RESULT FETCHER
+  async function getResult() {
+    if (!validateForm()) return;
+
+    const exam_no = examNoInput.value.trim();
+    const pin = pinInput.value.trim();
+    const session_id = sessionSelect.value;
+    const term = parseInt(termSelect.value);
+
+    loadingIndicator.style.display = "block";
+    resultCard.style.display = "none";
+
+    // 1) Validate Student
+    const { data: student, error: studentErr } = await supabase
+      .from("students")
+      .select(`
+        id,
+        full_name,
+        gender,
+        exam_no,
+        class_id,
+        classes(class_name, level, has_ca3)
+      `)
+      .eq("exam_no", exam_no)
+      .eq("pin", pin)
+      .single();
+
+    if (studentErr || !student) {
+      loadingIndicator.style.display = "none";
+      showError("Invalid exam number or PIN");
+      return;
+    }
+
+    // 2) Load Results
+    const { data: results, error: resultsErr } = await supabase
+      .from("results")
+      .select(`
+        ca1,
+        ca2,
+        ca3,
+        exam,
+        total,
+        subjects(subject_name)
+      `)
+      .eq("student_id", student.id)
+      .eq("session_id", session_id)
+      .eq("term", term);
+
+    loadingIndicator.style.display = "none";
+
+    if (resultsErr) {
+      showError("Error fetching results");
+      return;
+    }
+
+    if (!results.length) {
+      showError("No results found for selected session/term");
+      return;
+    }
+
+    // 3) Render
+    renderResults(student, results, term);
+  }
+
+  function renderResults(student, results, term) {
+    document.getElementById("studentName").textContent = student.full_name;
+    document.getElementById("studentExamNo").textContent = student.exam_no;
+    document.getElementById("studentGender").textContent = student.gender;
+    document.getElementById("studentClass").textContent = student.classes.class_name;
+    document.getElementById("academicSession").textContent = sessionSelect.options[sessionSelect.selectedIndex].text;
+    document.getElementById("currentTerm").textContent = [`First`, `Second`, `Third`][term - 1] + " Term";
+
+    const tbody = document.querySelector("#resultTable tbody");
+    tbody.innerHTML = "";
+
+    let totalSubjects = 0;
+    let grand = 0;
+
+    results.forEach(r => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${r.subjects.subject_name}</td>
+        <td>${r.ca1}</td>
+        <td>${r.ca2}</td>
+        <td>${student.classes.has_ca3 ? r.ca3 : "-"}</td>
+        <td>${r.exam}</td>
+        <td><strong>${r.total}</strong></td>
+        <td>${grade(r.total)}</td>
+      `;
+      tbody.appendChild(tr);
+
+      totalSubjects++;
+      grand += r.total;
+    });
+
+    document.getElementById("totalSubjects").textContent = totalSubjects;
+    document.getElementById("grandTotal").textContent = grand;
+    document.getElementById("average").textContent = (grand / totalSubjects).toFixed(2) + "%";
+
+    resultCard.style.display = "block";
+    showSuccess("Results Loaded");
+  }
+
+  function grade(x) {
+    if (x >= 80) return "A";
+    if (x >= 70) return "B";
+    if (x >= 60) return "C";
+    if (x >= 50) return "D";
+    if (x >= 40) return "E";
+    return "F";
+  }
+</script>
+</body>
+</html>

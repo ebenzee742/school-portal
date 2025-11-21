@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Students - Glorious Destiny Schools</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        :root {
+            --oxford-blue: #002147;
+            --accent-gold: #D4AF37;
+        }
+        
+        body {
+            background: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .navbar {
+            background-color: var(--oxford-blue) !important;
+            border-bottom: 3px solid var(--accent-gold);
+        }
+        
+        .main-container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 30px;
+            margin-top: 30px;
+        }
+        
+        .btn-admin {
+            background: var(--accent-gold);
+            color: var(--oxford-blue);
+            border: none;
+            font-weight: 600;
+        }
+        
+        .btn-admin:hover {
+            background: #c19b2e;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-left: 4px solid var(--accent-gold);
+            margin-bottom: 20px;
+        }
+        
+        .filter-section {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .table-responsive {
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .action-buttons .btn {
+            margin-right: 5px;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="admin-dashboard.html">
+                <img src="images/logo.png" alt="School Logo" class="rounded-circle" style="height: 50px; width: 50px; object-fit: cover;">
+                Admin Panel
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="admin-dashboard.html">
+                    <i class="fas fa-tachometer-alt me-1"></i>Dashboard
+                </a>
+                <a class="nav-link active" href="manage-students.html">
+                    <i class="fas fa-user-graduate me-1"></i>Students
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="main-container">
+            <!-- Header -->
+            <div class="row align-items-center mb-4">
+                <div class="col">
+                    <h2 class="mb-0">
+                        <i class="fas fa-user-graduate me-2"></i>Student Management
+                    </h2>
+                    <p class="text-muted mb-0">Manage all student records and information</p>
+                </div>
+                <div class="col-auto">
+                    <div class="btn-group">
+                        <button class="btn btn-admin" data-bs-toggle="modal" data-bs-target="#addStudentModal">
+                            <i class="fas fa-plus me-2"></i>Add Student
+                        </button>
+                        <a href="bulk-upload.html" class="btn btn-outline-primary">
+                            <i class="fas fa-upload me-2"></i>Bulk Upload
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Statistics Cards -->
+            <div class="row mb-4">
+                <div class="col-md-2">
+                    <div class="stat-card text-center">
+                        <h3 class="text-primary mb-1" id="totalStudents">0</h3>
+                        <small class="text-muted">Total Students</small>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="stat-card text-center">
+                        <h3 class="text-success mb-1" id="primaryStudents">0</h3>
+                        <small class="text-muted">Primary</small>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="stat-card text-center">
+                        <h3 class="text-info mb-1" id="jssStudents">0</h3>
+                        <small class="text-muted">JSS</small>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="stat-card text-center">
+                        <h3 class="text-warning mb-1" id="sssStudents">0</h3>
+                        <small class="text-muted">SSS</small>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="stat-card text-center">
+                        <h3 class="text-danger mb-1" id="maleStudents">0</h3>
+                        <small class="text-muted">Male</small>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="stat-card text-center">
+                        <h3 class="text-purple mb-1" id="femaleStudents">0</h3>
+                        <small class="text-muted">Female</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filter Section -->
+            <div class="filter-section">
+                <div class="row g-3">
+                    <div class="col-md-3">
+                        <label class="form-label">Class</label>
+                        <select class="form-select" id="filterClass">
+                            <option value="">All Classes</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Level</label>
+                        <select class="form-select" id="filterLevel">
+                            <option value="">All Levels</option>
+                            <option value="preschool">Preschool</option>
+                            <option value="nursery">Nursery</option>
+                            <option value="primary">Primary</option>
+                            <option value="jss">JSS</option>
+                            <option value="sss">SSS</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Gender</label>
+                        <select class="form-select" id="filterGender">
+                            <option value="">All Genders</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Search</label>
+                        <div class="input-group">
+                            <input type="text" class="form-control" id="searchInput" placeholder="Name or Exam No">
+                            <button class="btn btn-outline-secondary" type="button" onclick="loadStudents()">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Students Table -->
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Exam No</th>
+                            <th>Name</th>
+                            <th>Class</th>
+                            <th>Gender</th>
+                            <th>PIN</th>
+                            <th>Parent Phone</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentsTable">
+                        <!-- Students will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Pagination -->
+            <nav aria-label="Student pagination">
+                <ul class="pagination justify-content-center" id="pagination">
+                    <!-- Pagination will be loaded here -->
+                </ul>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Add Student Modal -->
+    <div class="modal fade" id="addStudentModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Add New Student</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addStudentForm">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Exam Number *</label>
+                                    <input type="text" class="form-control" id="examNo" required 
+                                           placeholder="e.g., PRI1-001">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Full Name *</label>
+                                    <input type="text" class="form-control" id="studentName" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Class *</label>
+                                    <select class="form-select" id="studentClass" required>
+                                        <option value="">Select Class</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Gender *</label>
+                                    <select class="form-select" id="studentGender" required>
+                                        <option value="">Select Gender</option>
+                                        <option value="male">Male</option>
+                                        <option value="female">Female</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">PIN *</label>
+                                    <input type="text" class="form-control" id="studentPin" required 
+                                           placeholder="4-digit PIN" pattern="[0-9]{4}" maxlength="4">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Parent Phone</label>
+                                    <input type="tel" class="form-control" id="parentPhone" 
+                                           placeholder="08012345678">
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-admin" onclick="addNewStudent()">Add Student</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Student Modal -->
+    <div class="modal fade" id="editStudentModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Edit Student</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="editStudentModalBody">
+                    <!-- Edit form will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        // Supabase Configuration
+        const SUPABASE_URL = 'https://hrhzhedbjbfzwhjzjfgh.supabase.co';
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhyaHpoZWRiamJmendoanpqZmdoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjMyMzE5NTIsImV4cCI6MjA3ODgwNzk1Mn0.Ev8I34-ptZS1HTuNw_q054OjGl5rkY6Avui98A5fOak';
+        const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        let currentPage = 1;
+        const studentsPerPage = 10;
+        let totalStudents = 0;
+
+        // Check if admin is logged in
+        document.addEventListener('DOMContentLoaded', function() {
+            const adminData = JSON.parse(sessionStorage.getItem('adminData'));
+            
+            if (!adminData) {
+                window.location.href = 'admin-login.html';
+                return;
+            }
+
+            loadClasses();
+            loadStudents();
+            setupEventListeners();
+        });
+
+        function setupEventListeners() {
+            // Filter changes
+            document.getElementById('filterClass').addEventListener('change', loadStudents);
+            document.getElementById('filterLevel').addEventListener('change', loadStudents);
+            document.getElementById('filterGender').addEventListener('change', loadStudents);
+            document.getElementById('searchInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') loadStudents();
+            });
+        }
+
+        async function loadClasses() {
+            try {
+                const { data: classes, error } = await supabase
+                    .from('classes')
+                    .select('*')
+                    .order('class_name');
+                
+                if (error) throw error;
+                
+                const classSelect = document.getElementById('studentClass');
+                const filterClass = document.getElementById('filterClass');
+                
+                classSelect.innerHTML = '<option value="">Select Class</option>';
+                filterClass.innerHTML = '<option value="">All Classes</option>';
+                
+                classes.forEach(cls => {
+                    classSelect.innerHTML += `<option value="${cls.id}">${cls.class_name}</option>`;
+                    filterClass.innerHTML += `<option value="${cls.id}">${cls.class_name}</option>`;
+                });
+                
+            } catch (error) {
+                console.error('Error loading classes:', error);
+            }
+        }
+
+        async function loadStudents(page = 1) {
+            currentPage = page;
+            
+            try {
+                const classFilter = document.getElementById('filterClass').value;
+                const levelFilter = document.getElementById('filterLevel').value;
+                const genderFilter = document.getElementById('filterGender').value;
+                const searchTerm = document.getElementById('searchInput').value.trim();
+                
+                let query = supabase
+                    .from('students')
+                    .select(`
+                        *,
+                        classes(class_name, level)
+                    `, { count: 'exact' });
+                
+                // Apply filters
+                if (classFilter) {
+                    query = query.eq('class_id', classFilter);
+                }
+                
+                if (levelFilter) {
+                    query = query.eq('classes.level', levelFilter);
+                }
+                
+                if (genderFilter) {
+                    query = query.eq('gender', genderFilter);
+                }
+                
+                if (searchTerm) {
+                    query = query.or(`name.ilike.%${searchTerm}%,exam_no.ilike.%${searchTerm}%`);
+                }
+                
+                // Add pagination
+                const from = (page - 1) * studentsPerPage;
+                const to = from + studentsPerPage - 1;
+                
+                const { data: students, error, count } = await query
+                    .order('exam_no')
+                    .range(from, to);
+                
+                if (error) throw error;
+                
+                totalStudents = count;
+                displayStudents(students);
+                updatePagination();
+                updateStatistics();
+                
+            } catch (error) {
+                console.error('Error loading students:', error);
+            }
+        }
+
+        function displayStudents(students) {
+            const tbody = document.getElementById('studentsTable');
+            tbody.innerHTML = '';
+            
+            if (!students || students.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="8" class="text-center py-4">
+                            <i class="fas fa-user-slash fa-2x text-muted mb-3"></i>
+                            <p class="text-muted">No students found</p>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            students.forEach(student => {
+                const row = `
+                    <tr>
+                        <td><strong>${student.exam_no}</strong></td>
+                        <td>${student.name}</td>
+                        <td>${student.classes?.class_name || 'N/A'}</td>
+                        <td>
+                            <span class="badge ${student.gender === 'male' ? 'bg-primary' : 'bg-danger'}">
+                                ${student.gender}
+                            </span>
+                        </td>
+                        <td><code>${student.pin}</code></td>
+                        <td>${student.parent_phone || 'N/A'}</td>
+                        <td>
+                            <span class="badge bg-success">Active</span>
+                        </td>
+                        <td class="action-buttons">
+                            <button class="btn btn-sm btn-outline-primary" onclick="editStudent('${student.id}')">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-sm btn-outline-info" onclick="viewStudent('${student.id}')">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            <button class="btn btn-sm btn-outline-warning" onclick="resetPin('${student.id}')">
+                                <i class="fas fa-key"></i>
+                            </button>
+                            <button class="btn btn-sm btn-outline-danger" onclick="deleteStudent('${student.id}')">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            });
+        }
+
+        function updatePagination() {
+            const totalPages = Math.ceil(totalStudents / studentsPerPage);
+            const pagination = document.getElementById('pagination');
+            pagination.innerHTML = '';
+            
+            if (totalPages <= 1) return;
+            
+            // Previous button
+            const prevLi = document.createElement('li');
+            prevLi.className = `page-item ${currentPage === 1 ? 'disabled' : ''}`;
+            prevLi.innerHTML = `<a class="page-link" href="#" onclick="loadStudents(${currentPage - 1})">Previous</a>`;
+            pagination.appendChild(prevLi);
+            
+            // Page numbers
+            for (let i = 1; i <= totalPages; i++) {
+                const li = document.createElement('li');
+                li.className = `page-item ${i === currentPage ? 'active' : ''}`;
+                li.innerHTML = `<a class="page-link" href="#" onclick="loadStudents(${i})">${i}</a>`;
+                pagination.appendChild(li);
+            }
+            
+            // Next button
+            const nextLi = document.createElement('li');
+            nextLi.className = `page-item ${currentPage === totalPages ? 'disabled' : ''}`;
+            nextLi.innerHTML = `<a class="page-link" href="#" onclick="loadStudents(${currentPage + 1})">Next</a>`;
+            pagination.appendChild(nextLi);
+        }
+
+        async function updateStatistics() {
+            try {
+                // Total students
+                const { count: total } = await supabase
+                    .from('students')
+                    .select('*', { count: 'exact', head: true });
+                
+                document.getElementById('totalStudents').textContent = total || 0;
+                
+                // Count by level
+                const { data: levelCounts } = await supabase
+                    .from('students')
+                    .select(`
+                        classes(level)
+                    `);
+                
+                const counts = { primary: 0, jss: 0, sss: 0, male: 0, female: 0 };
+                
+                levelCounts?.forEach(item => {
+                    const level = item.classes?.level;
+                    if (level === 'primary') counts.primary++;
+                    if (level === 'jss') counts.jss++;
+                    if (level === 'sss') counts.sss++;
+                });
+                
+                // Count by gender
+                const { data: genderCounts } = await supabase
+                    .from('students')
+                    .select('gender');
+                
+                genderCounts?.forEach(item => {
+                    if (item.gender === 'male') counts.male++;
+                    if (item.gender === 'female') counts.female++;
+                });
+                
+                document.getElementById('primaryStudents').textContent = counts.primary;
+                document.getElementById('jssStudents').textContent = counts.jss;
+                document.getElementById('sssStudents').textContent = counts.sss;
+                document.getElementById('maleStudents').textContent = counts.male;
+                document.getElementById('femaleStudents').textContent = counts.female;
+                
+            } catch (error) {
+                console.error('Error updating statistics:', error);
+            }
+        }
+
+        async function addNewStudent() {
+            const examNo = document.getElementById('examNo').value.trim();
+            const name = document.getElementById('studentName').value.trim();
+            const classId = document.getElementById('studentClass').value;
+            const gender = document.getElementById('studentGender').value;
+            const pin = document.getElementById('studentPin').value;
+            const parentPhone = document.getElementById('parentPhone').value.trim();
+
+            if (!examNo || !name || !classId || !gender || !pin) {
+                alert('Please fill all required fields');
+                return;
+            }
+
+            try {
+                const { error } = await supabase
+                    .from('students')
+                    .insert([
+                        {
+                            exam_no: examNo,
+                            name: name,
+                            class_id: classId,
+                            gender: gender,
+                            pin: pin,
+                            parent_phone: parentPhone || null
+                        }
+                    ]);
+
+                if (error) throw error;
+
+                // Close modal and reset form
+                bootstrap.Modal.getInstance(document.getElementById('addStudentModal')).hide();
+                document.getElementById('addStudentForm').reset();
+                
+                alert('Student added successfully!');
+                loadStudents();
+                updateStatistics();
+
+            } catch (error) {
+                console.error('Error adding student:', error);
+                alert('Error adding student: ' + error.message);
+            }
+        }
+
+        async function editStudent(studentId) {
+            try {
+                const { data: student, error } = await supabase
+                    .from('students')
+                    .select(`
+                        *,
+                        classes(class_name)
+                    `)
+                    .eq('id', studentId)
+                    .single();
+
+                if (error) throw error;
+
+                const modalBody = document.getElementById('editStudentModalBody');
+                modalBody.innerHTML = `
+                    <form id="editStudentForm">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Exam Number</label>
+                                    <input type="text" class="form-control" id="editExamNo" value="${student.exam_no}" readonly>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Full Name *</label>
+                                    <input type="text" class="form-control" id="editStudentName" value="${student.name}" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Class *</label>
+                                    <select class="form-select" id="editStudentClass" required>
+                                        <option value="">Select Class</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Gender *</label>
+                                    <select class="form-select" id="editStudentGender" required>
+                                        <option value="male" ${student.gender === 'male' ? 'selected' : ''}>Male</option>
+                                        <option value="female" ${student.gender === 'female' ? 'selected' : ''}>Female</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">PIN</label>
+                                    <input type="text" class="form-control" id="editStudentPin" value="${student.pin}" 
+                                           pattern="[0-9]{4}" maxlength="4">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Parent Phone</label>
+                                    <input type="tel" class="form-control" id="editParentPhone" value="${student.parent_phone || ''}">
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="button" class="btn btn-admin" onclick="updateStudent('${student.id}')">Update Student</button>
+                    </div>
+                `;
+
+                // Load classes for dropdown
+                const { data: classes } = await supabase
+                    .from('classes')
+                    .select('*')
+                    .order('class_name');
+                
+                const classSelect = document.getElementById('editStudentClass');
+                classes.forEach(cls => {
+                    classSelect.innerHTML += `<option value="${cls.id}" ${cls.id === student.class_id ? 'selected' : ''}>${cls.class_name}</option>`;
+                });
+
+                new bootstrap.Modal(document.getElementById('editStudentModal')).show();
+
+            } catch (error) {
+                console.error('Error loading student:', error);
+                alert('Error loading student: ' + error.message);
+            }
+        }
+
+        async function updateStudent(studentId) {
+            const name = document.getElementById('editStudentName').value.trim();
+            const classId = document.getElementById('editStudentClass').value;
+            const gender = document.getElementById('editStudentGender').value;
+            const pin = document.getElementById('editStudentPin').value;
+            const parentPhone = document.getElementById('editParentPhone').value.trim();
+
+            if (!name || !classId || !gender || !pin) {
+                alert('Please fill all required fields');
+                return;
+            }
+
+            try {
+                const { error } = await supabase
+                    .from('students')
+                    .update({
+                        name: name,
+                        class_id: classId,
+                        gender: gender,
+                        pin: pin,
+                        parent_phone: parentPhone || null
+                    })
+                    .eq('id', studentId);
+
+                if (error) throw error;
+
+                bootstrap.Modal.getInstance(document.getElementById('editStudentModal')).hide();
+                alert('Student updated successfully!');
+                loadStudents();
+
+            } catch (error) {
+                console.error('Error updating student:', error);
+                alert('Error updating student: ' + error.message);
+            }
+        }
+
+        function viewStudent(studentId) {
+            alert('View student details feature coming soon! Student ID: ' + studentId);
+        }
+
+        async function resetPin(studentId) {
+            if (!confirm('Are you sure you want to reset this student\'s PIN?')) {
+                return;
+            }
+
+            const newPin = Math.floor(1000 + Math.random() * 9000).toString();
+            
+            try {
+                const { error } = await supabase
+                    .from('students')
+                    .update({ pin: newPin })
+                    .eq('id', studentId);
+
+                if (error) throw error;
+
+                alert(`PIN reset successfully! New PIN: ${newPin}`);
+                loadStudents();
+
+            } catch (error) {
+                console.error('Error resetting PIN:', error);
+                alert('Error resetting PIN: ' + error.message);
+            }
+        }
+
+        async function deleteStudent(studentId) {
+            if (!confirm('Are you sure you want to delete this student? This action cannot be undone.')) {
+                return;
+            }
+
+            try {
+                const { error } = await supabase
+                    .from('students')
+                    .delete()
+                    .eq('id', studentId);
+
+                if (error) throw error;
+
+                alert('Student deleted successfully!');
+                loadStudents();
+                updateStatistics();
+
+            } catch (error) {
+                console.error('Error deleting student:', error);
+                alert('Error deleting student: ' + error.message);
+            }
+        }
+    </script>
+</body>
+</html>

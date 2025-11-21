@@ -1,0 +1,79 @@
+/* Colors */
+:root {
+    --dark-blue: #002147; /* Oxford/Cambridge blue */
+    --gold: #FFD700;
+}
+
+.bg-dark-blue { background-color: var(--dark-blue); }
+.text-gold { color: var(--gold); }
+.btn-gold { 
+    background-color: var(--gold); 
+    color: #000;
+}
+
+/* Hero Banner */
+.hero-banner {
+    background: linear-gradient(rgba(0,33,71,0.8), rgba(0,33,71,0.8)), url('../images/banner.JPG');
+    background-size: cover;
+    padding: 120px 0;
+}
+
+.subpage-banner {
+    background: var(--dark-blue);
+    padding: 80px 0;
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+    .hero-banner h1 { font-size: 2.5rem; }
+}
+/* ===== FIX FOR DESKTOP/MOBILE VIEW ===== */
+/* 1. Forces proper scaling on all devices */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  font-size: 16px;
+}
+
+/* 2. Mobile-first styles (default) */
+body {
+  width: 100%;
+  margin: 0 auto;
+  padding: 15px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* 3. Desktop styles (applies on screens wider than 768px) */
+@media (min-width: 768px) {
+  body {
+    max-width: 1200px;
+    padding: 30px;
+    font-size: 18px;
+  }
+
+  /* Fixes your "Admissions" section */
+  .programs-list {
+    column-count: 2;
+    column-gap: 40px;
+  }
+
+  /* Fixes "Mission/Vision" section */
+  .core-values {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+  }
+}
+
+/* 4. Emergency overflow prevention */
+.container, section, div {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* 5. Makes buttons/links finger-friendly on mobile */
+a, button {
+  min-width: 44px;
+  min-height: 44px;
+}

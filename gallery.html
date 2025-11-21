@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glorious Destiny | Gallery</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        /* GALLERY STYLES */
+        .gallery-section {
+            padding: 60px 0;
+            background: #f9f9f9;
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+        
+        .gallery-item {
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+        
+        .gallery-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            cursor: pointer;
+            transition: transform 0.5s ease;
+        }
+        
+        .gallery-img:hover {
+            transform: scale(1.05);
+        }
+        
+        /* LIGHTBOX STYLES */
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        
+        .lightbox.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+        
+        .lightbox-content {
+            position: relative;
+            max-width: 90%;
+            max-height: 90%;
+        }
+        
+        .lightbox-img {
+            max-height: 80vh;
+            max-width: 90vw;
+            border-radius: 8px;
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: -40px;
+            right: -10px;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+        
+        .nav-btn {
+            position: absolute;
+            color: white;
+            font-size: 2.5rem;
+            cursor: pointer;
+            background: rgba(0,0,0,0.5);
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        
+        .prev-btn {
+            left: 20px;
+        }
+        
+        .next-btn {
+            right: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            }
+            
+            .nav-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation (Same as other pages) -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark-blue">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">
+                <img src="images/logo.png" alt="Glorious Destiny Int'l Schools" class="rounded-circle" style="height: 50px; width: 50px; object-fit: cover;">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="admissions.html">Admissions</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="gallery.html">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Gallery Section -->
+    <div class="gallery-grid">
+        <a href="#lightbox" data-img="images/gallery/CAREER_DAY1.JPG"><img src="images/gallery/CAREER_DAY1.JPG" alt=""></a>
+        <a href="#lightbox" data-img="images/gallery/CAREER_DAY2.JPG"><img src="images/gallery/CAREER_DAY2.JPG" alt=""></a>
+        <a href="#lightbox" data-img="images/gallery/CAREER_DAY3.JPG"><img src="images/gallery/CAREER_DAY3.JPG" alt=""></a>
+        <a href="#lightbox" data-img="images/gallery/COMPETITION1.JPG"><img src="images/gallery/COMPETITION1.JPG" alt=""></a>
+        <a href="#lightbox" data-img="images/gallery/COMPETITION2.JPG"><img src="images/gallery/COMPETITION2.JPG" alt=""></a>
+        <a href="#lightbox" data-img="images/gallery/CRECHE.JPG"><img src="images/gallery/CRECHE.JPG" alt=""></a>
+        <a href="#lightbox" data-img="images/gallery/CULTURAL_DAY1.JPG"><img src="images/gallery/CULTURAL_DAY1.JPG" alt=""></a>
+        <a href="#lightbox" data-img="images/gallery/CULTURAL_DAY2.JPG"><img src="images/gallery/CULTURAL_DAY2.JPG" alt=""></a>
+        <a href="#lightbox" data-img="images/gallery/CULTURAL_DAY3.JPG"><img src="images/gallery/CULTURAL_DAY3.JPG" alt=""></a>
+        <a href="#lightbox" data-img="images/gallery/CULTURAL_DAY4.JPG"><img src="images/gallery/CULTURAL_DAY4.JPG" alt=""></a>
+        <a href="#lightbox" data-img="images/gallery/EXCURSION1.JPG"><img src="images/gallery/EXCURSION1.JPG" alt=""></a>
+        <a href="#lightbox" data-img="images/gallery/EXCURSION2.JPG"><img src="images/gallery/EXCURSION2.JPG" alt=""></a>
+        <a href="#lightbox" data-img="images/gallery/EXCURSION3.JPG"><img src="images/gallery/EXCURSION3.JPG" alt=""></a>
+        <a href="#lightbox" data-img="images/gallery/EXCURSION4.JPG"><img src="images/gallery/EXCURSION4.JPG" alt=""></a>
+        <a href="#lightbox" data-img="images/gallery/EXCURSION5.JPG"><img src="images/gallery/EXCURSION5.JPG" alt=""></a>
+        <a href="#lightbox" data-img="images/gallery/EXCURSION6.JPG"><img src="images/gallery/EXCURSION6.JPG" alt=""></a>
+        <a href="#lightbox" data-img="images/gallery/EXCURSION7.JPG"><img src="images/gallery/EXCURSION7.JPG" alt=""></a>
+        <a href="#lightbox" data-img="images/gallery/EXCURSION8.JPG"><img src="images/gallery/EXCURSION8.JPG" alt=""></a>
+        <a href="#lightbox" data-img="images/gallery/EXCURSION9.JPG"><img src="images/gallery/EXCURSION9.JPG" alt=""></a>
+        <a href="#lightbox" data-img="images/gallery/EXCURSION10.JPG"><img src="images/gallery/EXCURSION10.JPG" alt=""></a>
+        <a href="#lightbox" data-img="images/gallery/EXCURSION11.JPG"><img src="images/gallery/EXCURSION11.JPG" alt=""></a>
+        <a href="#lightbox" data-img="images/gallery/EXCURSION12.JPG"><img src="images/gallery/EXCURSION12.JPG" alt=""></a>
+        <a href="#lightbox" data-img="images/gallery/EXCURSION13.JPG"><img src="images/gallery/EXCURSION13.JPG" alt=""></a>
+        <a href="#lightbox" data-img="images/gallery/EXCURSION14.JPG"><img src="images/gallery/EXCURSION14.JPG" alt=""></a>
+        <a href="#lightbox" data-img="images/gallery/EXCURSION15.JPG"><img src="images/gallery/EXCURSION15.JPG" alt=""></a>
+        <a href="#lightbox" data-img="images/gallery/SKILL_DAY1.JPG"><img src="images/gallery/SKILL_DAY1.JPG" alt=""></a>
+        <a href="#lightbox" data-img="images/gallery/SKILL_DAY2.JPG"><img src="images/gallery/SKILL_DAY2.JPG" alt=""></a>
+        <a href="#lightbox" data-img="images/gallery/SKILL_DAY3.JPG"><img src="images/gallery/SKILL_DAY3.JPG" alt=""></a>
+        <a href="#lightbox" data-img="images/gallery/STUDENT_IN_LABORATORY1.JPG"><img src="images/gallery/STUDENT_IN_LABORATORY1.JPG" alt=""></a>
+        <a href="#lightbox" data-img="images/gallery/STUDENT_IN_LABORATORY2.JPG"><img src="images/gallery/STUDENT_IN_LABORATORY2.JPG" alt=""></a>
+        <a href="#lightbox" data-img="images/gallery/STUDENT_IN_LABORATORY3.JPG"><img src="images/gallery/STUDENT_IN_LABORATORY3.JPG" alt=""></a>
+        <a href="#lightbox" data-img="images/gallery/STUDENT_IN_LABORATORY4.JPG"><img src="images/gallery/STUDENT_IN_LABORATORY4.JPG" alt=""></a>
+    </div>
+</section>
+
+
+    <!-- Lightbox -->
+    <div class="lightbox">
+        <span class="close-btn">&times;</span>
+        <span class="nav-btn prev-btn"><i class="fas fa-chevron-left"></i></span>
+        <span class="nav-btn next-btn"><i class="fas fa-chevron-right"></i></span>
+        <div class="lightbox-content">
+            <img src="" alt="" class="lightbox-img">
+        </div>
+    </div>
+
+    <!-- Footer (Same as other pages) -->
+    <footer class="bg-dark-blue text-white py-4">
+        <div class="container">
+            <!-- Your existing footer content -->
+        </div>
+    </footer>
+
+    <!-- Lightbox JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Lightbox functionality
+            const galleryImages = document.querySelectorAll('.gallery-img');
+            const lightbox = document.querySelector('.lightbox');
+            const lightboxImg = document.querySelector('.lightbox-img');
+            const closeBtn = document.querySelector('.close-btn');
+            const prevBtn = document.querySelector('.prev-btn');
+            const nextBtn = document.querySelector('.next-btn');
+            
+            let currentImageIndex = 0;
+            const images = Array.from(galleryImages).map(img => img.src);
+            
+            // Open lightbox
+            galleryImages.forEach((img, index) => {
+                img.addEventListener('click', () => {
+                    currentImageIndex = index;
+                    lightboxImg.src = images[currentImageIndex];
+                    lightbox.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                });
+            });
+            
+            // Close lightbox
+            closeBtn.addEventListener('click', () => {
+                lightbox.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            });
+            
+            // Navigation
+            prevBtn.addEventListener('click', () => {
+                currentImageIndex = (currentImageIndex - 1 + images.length) % images.length;
+                lightboxImg.src = images[currentImageIndex];
+            });
+            
+            nextBtn.addEventListener('click', () => {
+                currentImageIndex = (currentImageIndex + 1) % images.length;
+                lightboxImg.src = images[currentImageIndex];
+            });
+            
+            // Keyboard navigation
+            document.addEventListener('keydown', (e) => {
+                if (lightbox.classList.contains('active')) {
+                    if (e.key === 'Escape') {
+                        lightbox.classList.remove('active');
+                        document.body.style.overflow = 'auto';
+                    }
+                    if (e.key === 'ArrowLeft') prevBtn.click();
+                    if (e.key === 'ArrowRight') nextBtn.click();
+                }
+            });
+        });
+    </script>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

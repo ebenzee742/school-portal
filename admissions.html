@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admissions | Glorious Destiny Int'l Schools</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&family=Montserrat:wght@600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --oxford-blue: #002147;
+            --accent-gold: #D4AF37;
+            --light-bg: #f8f9fa;
+        }
+        
+        body {
+            font-family: 'Lora', serif;
+            line-height: 1.8;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .admission-header {
+            background: linear-gradient(rgba(0, 33, 71, 0.8), rgba(0, 33, 71, 0.8)), url('../images/banner.JPG');
+            background-size: cover;
+            min-height: 40vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+        
+        .promo-banner {
+            background-color: var(--accent-gold);
+            color: var(--oxford-blue);
+            padding: 20px 0;
+            font-weight: 600;
+        }
+        
+        .class-card {
+            border: none;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            height: 100%;
+        }
+        
+        .class-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+        
+        .class-icon {
+            font-size: 2.5rem;
+            color: var(--accent-gold);
+            margin-bottom: 15px;
+        }
+        
+        .step-number {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: var(--accent-gold);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+        
+        .requirement-list {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        
+        .requirement-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .requirement-list li:before {
+            content: "•";
+            color: var(--accent-gold);
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+        }
+
+        /* Side Attractions Section */
+        .side-attractions {
+            background-color: var(--oxford-blue);
+            color: white;
+            padding: 60px 0;
+        }
+
+        .attraction-card {
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+            padding: 20px;
+            height: 100%;
+         }
+
+    .program-group-card {
+        border-radius: 8px;
+        height: 100%;
+        transition: all 0.3s ease;
+        }
+    
+    .program-group-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+    
+    .program-item {
+        padding: 15px;
+        background: rgba(255,255,255,0.05);
+        border-radius: 6px;
+        height: 100%;
+        }
+    
+    .text-gold {
+        color: var(--accent-gold);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation (Same as Homepage) -->
+<nav class="navbar navbar-expand-lg navbar-dark" style="background-color: var(--oxford-blue);">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+           <img src="images/logo.png" alt="Glorious Destiny Int'l Schools" class="rounded-circle" style="height: 50px; width: 50px; object-fit: cover;">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="admissions.html">Admissions</a></li>
+                    <li class="nav-item"><a class="nav-link" href="results.html">results</a></li>
+                        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="admission-header">
+        <div class="container">
+            <h1 class="display-4">Admissions</h1>
+            <p class="lead">Begin your child's educational journey with us</p>
+        </div>
+    </header>
+
+    <!-- Promotion Banner -->
+    <section class="promo-banner text-center">
+        <div class="container">
+            <h4 class="mb-0">Special Offers: Enroll 5 Children, Get 1 child Free fees! Enroll 4 Children, Get a Session tuition Free on a child!, Enroll  children and get one term tuition free on 1 child</h4>
+        </div>
+    </section>
+ml
+<!-- Programs We Offer - Three Column Version -->
+<section class="py-5" style="background-color: var(--oxford-blue);">
+    <div class="container">
+        <h2 class="text-center mb-5 text-white">Programs We Offer</h2>
+        
+        <div class="row g-4">
+            <!-- Early Childhood Group -->
+            <div class="col-md-4">
+                <div class="program-group-card" style="background-color: rgba(212, 175, 55, 0.1); border-left: 4px solid var(--accent-gold);">
+                    <div class="p-4">
+                        <h3 class="text-gold"><i class="fas fa-baby me-2"></i> Early Childhood</h3>
+                        <div class="program-list mt-3">
+                            <div class="program-item">
+                                <h4><i class="fas fa-baby-carriage me-2"></i> Creche</h4>
+                                <p class="mb-0">6 months - 2 years</p>
+                            </div>
+                            <div class="program-item mt-3">
+                                <h4><i class="fas fa-cubes me-2"></i> Pre Nursery</h4>
+                                <p class="mb-0">Pre-sch 1 - Pre-sch 2</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Nursery Group -->
+            <div class="col-md-4">
+                <div class="program-group-card" style="background-color: rgba(212, 175, 55, 0.1); border-left: 4px solid var(--accent-gold);">
+                    <div class="p-4">
+                        <h3 class="text-gold"><i class="fas fa-child me-2"></i> Nursery</h3>
+                        <div class="program-list mt-3">
+                            <div class="program-item">
+                                <h4><i class="fas fa-puzzle-piece me-2"></i> Nursery 1</h4>
+                                <p class="mb-0">First year of nursery</p>
+                            </div>
+                            <div class="program-item mt-3">
+                                <h4><i class="fas fa-shapes me-2"></i> Nursery 2</h4>
+                                <p class="mb-0">Second year of nursery</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- School Age Group -->
+            <div class="col-md-4">
+                <div class="program-group-card" style="background-color: rgba(212, 175, 55, 0.1); border-left: 4px solid var(--accent-gold);">
+                    <div class="p-4">
+                        <h3 class="text-gold"><i class="fas fa-graduation-cap me-2"></i> School Age</h3>
+                        <div class="program-list mt-3">
+                            <div class="program-item">
+                                <h4><i class="fas fa-pencil-alt me-2"></i> Primary</h4>
+                                <p class="mb-0">Primary 1 - 5</p>
+                            </div>
+                            <div class="program-item mt-3">
+                                <h4><i class="fas fa-graduation-cap me-2"></i> Secondary</h4>
+                                <p class="mb-0">JSS 1 - SSS 3</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- Side Attractions -->
+    <section class="side-attractions">
+        <div class="container">
+            <h2 class="text-center mb-5 text-gold">Side Attractions</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="attraction-card">
+                        <h3><i class="fas fa-bus me-2"></i> School Bus Service</h3>
+                        <p>Safe and reliable transportation covering major routes in Karu and surrounding areas</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="attraction-card">
+                        <h3><i class="fas fa-home me-2"></i> Creche Service</h3>
+                        <p>Home-like care for your little ones with professional caregivers</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="attraction-card">
+                        <h3><i class="fas fa-flask me-2"></i> Examination Venue</h3>
+                        <p>WAEC/NECO/SSCE certified examination center with proven track recordS</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Academic Excellence -->
+    <section class="py-5 bg-light">
+        <div class="container text-center">
+            <h2 class="mb-4">Tested and Proven Teachers</h2>
+            <p class="lead">Reputable Records of Excellence in WAEC/NECO/SSCE Examinations and JAMB</p>
+            <div class="row mt-5">
+                <div class="col-md-4">
+                    <div class="card h-100 border-0">
+                        <div class="card-body">
+                            <i class="fas fa-award fa-3x mb-3" style="color: var(--accent-gold);"></i>
+                            <h4>Qualified Educators</h4>
+                            <p>Our teachers are certified professionals with proven results</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 border-0">
+                        <div class="card-body">
+                            <i class="fas fa-chart-line fa-3x mb-3" style="color: var(--accent-gold);"></i>
+                            <h4>Consistent Performance</h4>
+                            <p>Year-after-year outstanding results in national examinations</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 border-0">
+                        <div class="card-body">
+                            <i class="fas fa-user-graduate fa-3x mb-3" style="color: var(--accent-gold);"></i>
+                            <h4>University Preparation</h4>
+                            <p>over 95% of our graduates gain university admission yearly</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Promotion Section -->
+    <section class="py-5 bg-gold text-white" style="background-color: var(--accent-gold);">
+        <div class="container text-center">
+            <h2 class="mb-4">Special Scholarship Offers</h2>
+            <div class="row">
+                <div class="col-md-6 mb-4 mb-md-0">
+                    <div class="p-4" style="background: rgba(0,0,0,0.1); border-radius: 8px;">
+                        <h3>Enroll 3 Children</h3>
+                        <p class="fs-4">Get 1 Term Free Tuition On 1 child</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="p-4" style="background: rgba(0,0,0,0.1); border-radius: 8px;">
+                        <h3>Enroll 4 Children</h3>
+                        <p class="fs-4">Get 1 Session Free Tuition On 1 child</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                    <div class="p-4" style="background: rgba(0,0,0,0.1); border-radius: 8px;">
+                        <h3>Enroll  5 Children</h3>
+                        <p class="fs-4">Get 1 child Free Fees. </p>
+                    </div>
+                </div>
+            </div>
+
+            <a href="contact.html" class="btn btn-dark btn-lg mt-4">Enquire Now</a>
+        </div>
+    </section>
+
+    <!-- Admission Process -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5">Admission Process</h2>
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="d-flex align-items-start mb-4">
+                        <span class="step-number">1</span>
+                        <div>
+                            <h4>Inquiry</h4>
+                            <p>Visit our school or contact us via phone/email to request admission information.</p>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-start mb-4">
+                        <span class="step-number">2</span>
+                        <div>
+                            <h4>School Tour</h4>
+                            <p>Schedule a campus visit to see our facilities and meet our staff (optional but recommended).</p>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-start mb-4">
+                        <span class="step-number">3</span>
+                        <div>
+                            <h4>Application</h4>
+                            <p>Complete the admission form and submit required documents.</p>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-start mb-4">
+                        <span class="step-number">4</span>
+                        <div>
+                            <h4>Assessment</h4>
+                            <p>Primary and Secondary applicants will take a simple entrance evaluation.</p>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-start">
+                        <span class="step-number">5</span>
+                        <div>
+                            <h4>Admission</h4>
+                            <p>Receive acceptance notification and complete registration with payment.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Requirements -->
+    <section class="py-5" style="background-color: var(--light-bg);">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6">
+                    <h2 class="mb-4">General Requirements</h2>
+                    <ul class="requirement-list">
+                        <li>Completed application form</li>
+                        <li>2 recent passport photographs</li>
+                        <li>Birth certificate</li>
+                        <li>Medical report</li>
+                        <li>Previous school report (for transfers)</li>
+                        <li>Transfer certificate (for transfers)</li>
+                    </ul>
+                </div>
+                <div class="col-lg-6">
+                    <h2 class="mb-4">School Fees</h2>
+                    <div class="card">
+                        <div class="card-body">
+                            <p>Our fees structure is competitive and varies by class level. Please contact our administration office for current fee details and payment plans.</p>
+                            <a href="contact.html" class="btn btn-outline-dark">Contact Us</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (Same as Homepage) -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Contact Us</h5>
+                    <p>
+                        <i class="fas fa-map-marker-alt me-2"></i> No.13 Glorious Destiny Street, Karu<br>
+                        <i class="fas fa-phone me-2"></i> 08129979665, 07066791313, 08166460107<br>
+                        <i class="fas fa-envelope me-2"></i> gloriousdestinyintlschools@gmail.com
+                    </p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p>&copy; 2025 Glorious Destiny Int'l Schools</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

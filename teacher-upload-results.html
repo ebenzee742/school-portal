@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Upload Student Results - Teacher Portal</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+<style>
+    body {
+        background-color: #f5f7fa;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .card {
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    }
+    .score-input { width: 70px; text-align: center; }
+    .total, .grade { font-weight: bold; text-align: center; }
+</style>
+
+</head>
+<body>
+
+<div class="container mt-5">
+    <div class="card">
+        <div class="card-header bg-white">
+            <h4><i class="fas fa-upload me-2"></i>Upload Student Results</h4>
+        </div>
+
+        <div class="card-body">
+
+            <!-- Filters -->
+            <div class="row g-3 mb-4">
+
+                <div class="col-md-3">
+                    <label class="form-label">Class</label>
+                    <select class="form-select" id="selectClass"></select>
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label">Subject</label>
+                    <select class="form-select" id="selectSubject"></select>
+                </div>
+
+                <div class="col-md-2">
+                    <label class="form-label">Term</label>
+                    <select class="form-select" id="selectTerm">
+                        <option value="1">1st Term</option>
+                        <option value="2">2nd Term</option>
+                        <option value="3">3rd Term</option>
+                    </select>
+                </div>
+
+                <div class="col-md-2">
+                    <label class="form-label">Session</label>
+                    <select class="form-select" id="selectSession"></select>
+                </div>
+
+                <div class="col-md-2 d-flex align-items-end">
+                    <button class="btn btn-primary w-100" id="loadBtn">
+                        <i class="fas fa-search me-2"></i>Load
+                    </button>
+                </div>
+            </div>
+
+            <!-- RESULTS TABLE -->
+            <div id="resultsTable" style="display:none;">
+                <div class="table-responsive">
+                    <table class="table table-bordered">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Student</th>
+                                <th>CA1 (20)</th>
+                                <th>CA2 (20)</th>
+                                <th class="ca3-col">CA3 (20)</th>
+                                <th>Exam (40)</th>
+                                <th>Total</th>
+                                <th>Grade</th>
+                            </tr>
+                        </thead>
+                        <tbody id="resultsBody"></tbody>
+                    </table>
+                </div>
+
+                <div class="text-end mt-3">
+                    <button class="btn btn-success" id="saveBtn">
+                        <i class="fas fa-save me-2"></i>Save All
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* -----------------------------------------
+   SUPABASE - NEW PROJECT
+----------------------------------------- */
+const SUPABASE_URL = "https://vwuigtxxnmteqrixkkul.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZ3dWlndHh4bm10ZXFyaXhra3VsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjM0NTYzNDQsImV4cCI6MjA3OTAzMjM0NH0.e7eNj_4AB3AHeJFxGrZotO6y_g9lx54UsJHAAHlhwWs";
+
+const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+/* -----------------------------------------
+   DOM ELEMENTS
+----------------------------------------- */
+const classSelect = document.getElementById("selectClass");
+const subjectSelect = document.getElementById("selectSubject");
+const sessionSelect = document.getElementById("selectSession");
+const termSelect = document.getElementById("selectTerm");
+
+const loadBtn = document.getElementById("loadBtn");
+const saveBtn = document.getElementById("saveBtn");
+
+const resultsTable = document.getElementById("resultsTable");
+const resultsBody = document.getElementById("resultsBody");
+
+let currentClass = null;
+
+/* -----------------------------------------
+   INIT
+----------------------------------------- */
+document.addEventListener("DOMContentLoaded", async () => {
+    await loadSessions();
+    await loadClasses();
+});
+
+/* -----------------------------------------
+   LOAD SESSIONS
+----------------------------------------- */
+async function loadSessions() {
+    const { data, error } = await supabase
+        .from("academic_sessions")
+        .select("*")
+        .order("session_name", { ascending: false });
+
+    sessionSelect.innerHTML = `<option value="">Select Session</option>`;
+    data?.forEach(s => {
+        sessionSelect.innerHTML += `<option value="${s.id}">${s.session_name}</option>`;
+    });
+}
+
+/* -----------------------------------------
+   LOAD CLASSES
+----------------------------------------- */
+async function loadClasses() {
+    const { data } = await supabase
+        .from("classes")
+        .select("*")
+        .order("class_name");
+
+    classSelect.innerHTML = `<option value="">Select Class</option>`;
+    data?.forEach(c => {
+        classSelect.innerHTML += `<option value="${c.id}" data-hasca3="${c.has_ca3}">${c.class_name}</option>`;
+    });
+}
+
+/* -----------------------------------------
+   LOAD SUBJECTS
+----------------------------------------- */
+classSelect.addEventListener("change", async () => {
+    const classId = classSelect.value;
+    if (!classId) return;
+
+    const teacher = JSON.parse(sessionStorage.getItem("teacherData"));
+
+    const { data } = await supabase
+        .from("teacher_subjects")
+        .select("subjects(id, subject_name)")
+        .eq("teacher_id", teacher.id);
+
+    subjectSelect.innerHTML = `<option value="">Select Subject</option>`;
+    data?.forEach(item => {
+        subjectSelect.innerHTML += `<option value="${item.subjects.id}">${item.subjects.subject_name}</option>`;
+    });
+
+    // Hide CA3 if class has no CA3
+    const hasCA3 = classSelect.selectedOptions[0].dataset.hasca3 === "true";
+    document.querySelector(".ca3-col").style.display = hasCA3 ? "" : "none";
+});
+
+/* -----------------------------------------
+   LOAD STUDENTS
+----------------------------------------- */
+loadBtn.addEventListener("click", async () => {
+    const classId = classSelect.value;
+    const subjectId = subjectSelect.value;
+
+    if (!classId || !subjectId)
+        return alert("Select class & subject.");
+
+    const { data: students } = await supabase
+        .from("students")
+        .select("id, full_name, exam_no")
+        .eq("class_id", classId)
+        .order("exam_no");
+
+    resultsBody.innerHTML = "";
+
+    students.forEach(stu => {
+        resultsBody.innerHTML += `
+            <tr>
+                <td>${stu.full_name}</td>
+                <td><input type="number" class="form-control score-input ca1" data-s="${stu.id}" min="0" max="20" value="0"></td>
+                <td><input type="number" class="form-control score-input ca2" data-s="${stu.id}" min="0" max="20" value="0"></td>
+                <td class="ca3-cell"><input type="number" class="form-control score-input ca3" data-s="${stu.id}" min="0" max="20" value="0"></td>
+                <td><input type="number" class="form-control score-input exam" data-s="${stu.id}" min="0" max="40" value="0"></td>
+                <td class="total fw-bold" data-s="${stu.id}">0</td>
+                <td class="grade fw-bold" data-s="${stu.id}">F</td>
+            </tr>
+        `;
+    });
+
+    const hasCA3 = classSelect.selectedOptions[0].dataset.hasca3 === "true";
+    document.querySelectorAll(".ca3-cell").forEach(el => {
+        el.style.display = hasCA3 ? "" : "none";
+    });
+
+    setupAutoCalc(hasCA3);
+    resultsTable.style.display = "block";
+});
+
+/* -----------------------------------------
+   AUTO CALCULATE TOTAL + GRADE
+----------------------------------------- */
+function setupAutoCalc(hasCA3) {
+    document.querySelectorAll(".score-input").forEach(input => {
+        input.addEventListener("input", function() {
+            const studentId = this.dataset.s;
+
+            const row = this.closest("tr");
+            const ca1 = parseInt(row.querySelector(".ca1")?.value) || 0;
+            const ca2 = parseInt(row.querySelector(".ca2")?.value) || 0;
+            const ca3 = hasCA3 ? (parseInt(row.querySelector(".ca3")?.value) || 0) : 0;
+            const exam = parseInt(row.querySelector(".exam")?.value) || 0;
+
+            const total = ca1 + ca2 + ca3 + exam;
+            row.querySelector(".total").textContent = total;
+            row.querySelector(".grade").textContent = grade(total);
+        });
+    });
+}
+
+function grade(x) {
+    if (x >= 80) return "A";
+    if (x >= 70) return "B";
+    if (x >= 60) return "C";
+    if (x >= 50) return "D";
+    if (x >= 40) return "E";
+    return "F";
+}
+
+/* -----------------------------------------
+   SAVE ALL RESULTS
+----------------------------------------- */
+saveBtn.addEventListener("click", async () => {
+    const teacher = JSON.parse(sessionStorage.getItem("teacherData"));
+    const classId = classSelect.value;
+    const subjectId = subjectSelect.value;
+    const term = parseInt(termSelect.value);
+    const sessionId = sessionSelect.value;
+
+    const rows = document.querySelectorAll("#resultsBody tr");
+    const payload = [];
+
+    rows.forEach(row => {
+        const studentId = row.querySelector(".ca1").dataset.s;
+        const ca1 = parseInt(row.querySelector(".ca1")?.value) || 0;
+        const ca2 = parseInt(row.querySelector(".ca2")?.value) || 0;
+        const ca3 = row.querySelector(".ca3") ? parseInt(row.querySelector(".ca3")?.value) || 0 : 0;
+        const exam = parseInt(row.querySelector(".exam")?.value) || 0;
+        const total = ca1 + ca2 + ca3 + exam;
+
+        payload.push({
+            student_id: studentId,
+            subject_id: subjectId,
+            class_id: classId,
+            term: term,
+            session_id: sessionId,
+            teacher_id: teacher.id,
+            ca1: ca1,
+            ca2: ca2,
+            ca3: ca3,
+            exam: exam,
+            total: total,
+            grade: grade(total)
+        });
+    });
+
+    const { error } = await supabase
+        .from("results")
+        .upsert(payload, { onConflict: "student_id,subject_id,term,session_id" });
+
+    if (error) return alert("Error saving: " + error.message);
+
+    alert("Results saved successfully!");
+});
+</script>
+
+</body>
+</html>
